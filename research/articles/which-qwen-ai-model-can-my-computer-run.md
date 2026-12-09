@@ -7,7 +7,7 @@ reading_minutes: 6
 researched: 2026-12-09
 ---
 
-**Qwen** (say it "chwen") is a family of AI chatbots made by Alibaba that you can download and run on your own computer, for free, with no account and no internet connection once it's set up. Everything you type stays on your machine.
+**Qwen** (say it "kwen," rhyming with "when") is a family of AI chatbots made by Alibaba that you can download and run on your own computer, for free, with no account and no internet connection once it's set up. Everything you type stays on your machine.
 
 The catch is that AI models are big, and they come in many sizes. A bigger model is usually smarter, but it needs more memory, and one that's too big for your computer will crawl or refuse to start. This article helps you find the right size before you download anything. When you're ready, [How to Install Qwen AI on Your Own Computer](/articles/how-to-install-qwen-ai-on-your-own-computer) walks you through the setup.
 
@@ -40,7 +40,7 @@ Macs with an Apple chip (M1, M2, M3, and newer) are a happy exception: they shar
 
 ### On Linux
 
-Open the **Terminal** and type `free -h`, then press **Enter**. The number under **total** on the **Mem** line is your regular memory. If you have an NVIDIA card and its driver installed, `nvidia-smi` shows the card's name and its memory.
+Open the **Terminal** and type `free -h` and press **Enter**. The number under **total** on the **Mem** line is your regular memory. If you have an NVIDIA card and its driver installed, `nvidia-smi` shows the card's name and its memory.
 
 ## Which model to pick
 
@@ -50,7 +50,7 @@ These are the Qwen models available through **Ollama**, the free app the install
 - **16 GB of memory, or a graphics card with 6 to 8 GB**: **qwen3.5:4b** (about 4 GB), a good everyday choice for questions, writing help, and summaries.
 - **A graphics card with 10 to 12 GB, or an Apple chip Mac with 16 GB**: **qwen3.5:9b** (about 7 GB). This is a noticeably smarter model, and the one Ollama picks if you don't choose a size.
 - **A graphics card with 24 GB, or an Apple chip Mac with 32 GB**: **qwen3.6:27b** or **qwen3.8:27b** (about 18 to 19 GB). These are big, capable models, close to what the online chatbots offer for many tasks.
-- **A graphics card with 32 GB, or an Apple chip Mac with 48 GB**: **qwen3.6:35b** (about 23 GB).
+- **A graphics card with 32 GB, or an Apple chip Mac with 48 GB**: **qwen3.6:35b** (about 23 GB), a step up from the 27b models for computers with memory to spare.
 - **An Apple chip Mac with 64 GB or more, or a high-end workstation**: **qwen4** (about 37 GB), the newest Qwen you can run at home, released in December 2026.
 
 If you're in between two lines, start with the smaller model. You can always download a bigger one later, and an answer that arrives quickly is more useful than a slightly better one that takes minutes.
@@ -87,5 +87,6 @@ Not sure what your graphics card is, or which model to choose? Ask me at TechGee
   - [Ollama for macOS](https://docs.ollama.com/macos): Apple M series uses CPU and GPU, Intel Macs CPU only.
   - [Ollama VS Code integration](https://docs.ollama.com/integrations/vscode): asks for a context length of at least 64k in VS Code, which is why the coding tip says to go one size smaller.
 - **Judgment calls**: the memory tiers are a rule of thumb built from the download sizes plus headroom, not an official Ollama or Qwen chart. The Mac tiers assume macOS needs a sizeable share of memory for itself; Apple doesn't publish how much unified memory the GPU may use. The 122b and qwen3-coder 480b sizes were left out as beyond home hardware. qwen3-coder 30b (19 GB, text only) was left out to keep the list short; the owner may want to mention it for coding.
-- **Version notes**: **Not verified on a real machine**: Windows 11's "Installed RAM" label under Settings > System (reached by right-clicking Start), Task Manager's "Dedicated GPU memory" label, and macOS's "About This Mac" Chip/Processor and Memory labels. These are the long-standing labels but weren't checked against an official page this time. The pronunciation "chwen" follows common usage and wasn't checked against an official source. Sizes change as Ollama republishes models; recheck the library pages before publishing.
+- **Owner review (2026-12-09)**: the owner reviewed and vetted the article, its steps included, except the Mac steps, which wait until the owner has a Mac. The owner also confirmed that ollama.com/download shows a command first, with a "Download manually" link just below it for Windows and macOS.
+- **Version notes**: **Not verified on a real machine**: Windows 11's "Installed RAM" label under Settings > System (reached by right-clicking Start), Task Manager's "Dedicated GPU memory" label, and macOS's "About This Mac" Chip/Processor and Memory labels. These are the long-standing labels but weren't checked against an official page this time. The pronunciation "kwen" (rhyming with "when") was supplied by the owner on 2026-12-09: it is the standard English pronunciation per r/LocalLLaMA users, who say it matches official promotional videos. The Mandarin "chwen" was dropped. Sizes change as Ollama republishes models; recheck the library pages before publishing.
 - **Media suggestions**: Screenshot of Task Manager's GPU page with Dedicated GPU memory highlighted; screenshot of About This Mac with Chip and Memory highlighted; screenshot of ollama ps showing 100% GPU.

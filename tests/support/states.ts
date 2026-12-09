@@ -129,23 +129,23 @@ const STA_REC_ARR : StaRecTyp[] = [ // What: State Record Array. Why: The checks
 
 	},
 
-	{ // What: Article Desktop State. Why: Every article shares one page, so one with steps, bullets, and tips stands in for them all. How: This loads the slow Wi-Fi article at 1,440px.
+	{ // What: Article Desktop State. Why: Every article shares one page, so one with steps, bullets, tips, code, links, and related articles stands in for them all. How: This loads the Qwen install article at 1,440px.
 
 
 		heiNum : 900,
 		ideStr : 'article-desktop',
-		patStr : '/articles/why-is-my-wi-fi-so-slow',
+		patStr : '/articles/how-to-install-qwen-ai-on-your-own-computer',
 		widNum : 1440
 
 
 	},
 
-	{ // What: Article Phone State. Why: The phone layout gives the article's text and steps the full width and hides the bar's links behind the menu. How: This loads the slow Wi-Fi article at 390px.
+	{ // What: Article Phone State. Why: The phone layout gives the article's text and steps the full width and hides the bar's links behind the menu. How: This loads the Qwen install article at 390px.
 
 
 		heiNum : 844,
 		ideStr : 'article-phone',
-		patStr : '/articles/why-is-my-wi-fi-so-slow',
+		patStr : '/articles/how-to-install-qwen-ai-on-your-own-computer',
 		widNum : 390
 
 

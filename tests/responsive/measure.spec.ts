@@ -92,12 +92,12 @@ const MEA_CAS_ARR : MeaCasTyp[] = [ // What: Measure Case Array. Why: Every page
 
 	},
 
-	{ // What: Article Case. Why: An article is the site's longest reading, set a step larger than the family's body text. How: This measures the slow Wi-Fi article as loaded.
+	{ // What: Article Case. Why: An article is the site's longest reading, set a step larger than the family's body text. How: This measures the Qwen install article as loaded.
 
 
 		ideStr : 'article',
 		menBoo : false,
-		patStr : '/articles/why-is-my-wi-fi-so-slow'
+		patStr : '/articles/how-to-install-qwen-ai-on-your-own-computer'
 
 
 	},

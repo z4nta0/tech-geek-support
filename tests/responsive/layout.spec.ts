@@ -98,12 +98,12 @@ const LAY_CAS_ARR : LayCasTyp[] = [ // What: Layout Case Array. Why: Every page 
 
 	},
 
-	{ // What: Article Case. Why: Every article shares one page, and the slow Wi-Fi article holds steps, bullets, and tips. How: This measures it as loaded.
+	{ // What: Article Case. Why: Every article shares one page, and the Qwen install article holds steps, bullets, tips, and code. How: This measures it as loaded.
 
 
 		ideStr : 'article',
 		menBoo : false,
-		patStr : '/articles/why-is-my-wi-fi-so-slow'
+		patStr : '/articles/how-to-install-qwen-ai-on-your-own-computer'
 
 
 	},

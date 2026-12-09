@@ -15,13 +15,13 @@ We'll use **Ollama**, a free app that downloads AI models and runs them for you.
 
 - **Choose a size.** Qwen comes in sizes from tiny to huge, and the right one depends on your computer's memory and graphics card. Check [Which Qwen AI Model Can My Computer Run?](/articles/which-qwen-ai-model-can-my-computer-run) first. The steps below use `qwen3.5:4b`, a good middle size; swap in the one that article suggests.
 - **Make room.** You'll need about 5 GB of free space for Ollama itself, plus the model's download size.
-- **Download only from ollama.com.** Copycat sites offering "free AI downloads" are a common way to spread viruses. Ollama is always free.
+- **Download only from ollama.com.** Copycat sites offering "free AI downloads" are a common way to spread viruses. If you're not sure you have the right address, search Google for **Ollama** and choose the result for ollama.com, skipping any marked **Sponsored**, since anyone can pay for those. Ollama is always free.
 
 ## On Windows
 
 You'll need Windows 10 (version 22H2 or newer) or Windows 11. If you have an NVIDIA graphics card, update its driver from **nvidia.com/drivers** first, so Ollama can use it.
 
-1. Go to **ollama.com/download**, choose **Windows**, and download **OllamaSetup.exe**.
+1. Go to **ollama.com/download** and choose **Windows**. The page shows a command to copy, but you don't need it: click the **Download manually** link just below it to download **OllamaSetup.exe**, the usual way to install a program.
 2. Open the file and follow the steps. It doesn't need an administrator password.
 3. When it's done, Ollama starts in the background. You'll see its llama icon near the clock.
 4. Right-click the **Start** button and choose **Terminal** (or search for **PowerShell**).
@@ -34,7 +34,7 @@ To stop chatting, type `/bye` and press **Enter**. Next time, the same `ollama r
 
 You'll need macOS 14 Sonoma or newer. Macs with an Apple chip (M1 or newer) run Qwen well; older Intel Macs can run only the smallest sizes, slowly.
 
-1. Go to **ollama.com/download**, choose **macOS**, and download the file.
+1. Go to **ollama.com/download** and choose **macOS**. The page shows a command to copy, but you don't need it: click the **Download manually** link just below it to download the app, the usual way to install one.
 2. Open the download and drag **Ollama** into your **Applications** folder.
 3. Open **Ollama** from Applications. If it asks to install its command line tool, say yes.
 4. Open the **Terminal** app (it's in Applications, in the **Utilities** folder).
@@ -59,6 +59,8 @@ Ollama installs with one command on most Linux versions, including Ubuntu, Linux
 
 **WSL** (Windows Subsystem for Linux) lets you run Linux inside Windows. Most people should just use the Windows steps above. WSL is worth it if you already work in Linux tools on your Windows computer and want Qwen there too.
 
+> **Tip:** Install Ollama either in Windows or in WSL, not both. Each one tries to use the same connection point, and they'll get in each other's way.
+
 ### Set up WSL
 
 If you already use WSL, skip to the next part.
@@ -79,8 +81,6 @@ If you have an NVIDIA card, install or update its driver **in Windows**, from **
 3. Type `ollama run qwen3.5:4b` and press **Enter**, then chat as usual.
 
 If you see a message that Ollama couldn't connect or isn't running, open a second Ubuntu window, type `ollama serve`, and leave that window open while you use Qwen in the first one.
-
-> **Tip:** Install Ollama either in Windows or in WSL, not both. Each one tries to use the same connection point, and they'll get in each other's way.
 
 ## Use Qwen in VS Code
 
@@ -133,7 +133,7 @@ Stuck on a step, or seeing an error you don't understand? Ask me at TechGeek.sup
 ## Research notes (not published)
 
 - **Why this topic**: Requested by the owner on 2026-12-09. Running a private AI at home is a growing "how does this work?" question, and Qwen is among the most pulled families on Ollama (see the companion article's notes). The owner decided the same day that local AI setup is in scope for the site, WSL and VS Code steps included, though they lean technical. No forum or search-volume evidence was gathered.
-- **Formatting decision needed before publishing**: the site's Markdown reader has no inline code, and this article is built around typed commands. The draft writes them in backticks. Publishing it means either adding inline code support (`utils/markdown.ts`, a monospace style in the article page's module, and the tests) or rewriting the commands in bold. Inline code is recommended, so readers can tell exactly what to type. The companion hardware article uses backticks for its few commands too.
+- **Formatting**: the owner chose code style for typed commands on 2026-12-09 over bold, since it shows exactly what to type. The site's Markdown reader gained inline code for it (`utils/markdown.ts`), drawn as a white mono chip that keeps a touching comma or bracket on its line.
 - **Sources for the steps**:
   - [Ollama for Windows](https://docs.ollama.com/windows): "Windows 10 22H2 or newer, Home or Pro"; NVIDIA 551.61 or newer drivers; OllamaSetup.exe installs without Administrator rights; at least 4 GB for the program; served at http://localhost:11434.
   - [Ollama for macOS](https://docs.ollama.com/macos): "MacOS Sonoma (v14) or newer"; Apple M series uses CPU and GPU, x86 CPU only; drag Ollama to Applications; on first start it may offer to link the command line tool into /usr/local/bin.
@@ -148,5 +148,6 @@ Stuck on a step, or seeing an error you don't understand? Ask me at TechGeek.sup
   - [Ollama: VS Code integration](https://docs.ollama.com/integrations/vscode) and [Marketplace: Ollama](https://marketplace.visualstudio.com/items?itemName=Ollama.ollama): VS Code 1.127 or newer; install the extension, open Chat, choose a model from the Ollama section of the model picker; discovers models at http://127.0.0.1:11434; set the context length to at least 64k in Ollama's Settings and reload; "Ollama: Refresh Models" and "Ollama: Diagnose Models"; local models need no sign-in; cloud models need `ollama signin`.
   - [VS Code: model providers](https://code.visualstudio.com/docs/agent-customization/model-providers): the built-in Ollama provider is deprecated in favor of Ollama's extension; local models "work without GitHub sign-in or a Copilot plan"; inline suggestions and embedding features still need GitHub sign-in; models used by agents must support tool calling (the Qwen 3.5 and newer pages list tools). The page says the Local harness that allows this "is deprecated and will be removed in February 2027", so this section needs rechecking by then.
   - Continue (the older open-source route) was left out: its repository says it "is no longer actively maintained and is read-only", with a final 2.0.0 release.
+- **Owner review (2026-12-09)**: the owner reviewed and vetted the article, its steps included, except the Mac steps, which wait until the owner has a Mac. The owner also confirmed that ollama.com/download shows a command first, with a "Download manually" link just below it for Windows and macOS.
 - **Version notes**: **Not verified on a real machine or an official page**: the "Send a message" prompt text; the llama icon near the clock; Windows 11's "Terminal" and "Terminal (Admin)" entries on the Start button's right-click menu (Windows 10 shows "Windows PowerShell (Admin)" instead); VS Code's Help > Check for Updates path, the Extensions icon description, the "Chat" panel name, and "WSL: Ubuntu" in the corner; the Linux driver tools' names; whether the Linux install script starts Ollama as a service inside WSL (it does where systemd is on, the default for new Ubuntu installs, hence the `ollama serve` fallback); whether the Ollama extension runs on the Windows side or inside WSL (either way 127.0.0.1:11434 should reach WSL's Ollama under NAT, but mirrored networking or a firewall could change that). A test run through every section on real machines is strongly recommended before publishing.
 - **Media suggestions**: Screenshot of the Windows terminal mid-download and then chatting; the VS Code model picker showing the Ollama section; VS Code's corner reading WSL: Ubuntu.
