@@ -11,10 +11,11 @@
  * in a file can inject markup. Blocks are headings (## and ###), paragraphs,
  * numbered steps (1.), bullet lists (-), tips (> lines), and a photo or video
  * alone on its line (![alt](file "caption")); inside a line it reads bold
- * (**text**), italic (*text*), and links ([text](address)). An HTML comment
- * on lines of its own is skipped, and any other line reads as plain text,
- * except one that starts like a block but matches none, such as a photo line
- * with a space in its file name, which throws an error quoting the line.
+ * (**text**), italic (*text*), code (`text`), and links ([text](address)).
+ * An HTML comment on lines of its own is skipped, and any other line reads as
+ * plain text, except one that starts like a block but matches none, such as a
+ * photo line with a space in its file name, which throws an error quoting
+ * the line.
  *
  * Sections:
  *  - Types
@@ -30,7 +31,7 @@
 
 // #region Types
 
-type InlTokTyp = { hreStr? : string, kinStr : 'bold' | 'italic' | 'link' | 'text', texStr : string }; // What: Inline Token Type. Why: A line of text is a run of plain, bold, italic, and linked pieces. How: This types one piece: its kind, its text, and a link's address.
+type InlTokTyp = { folStr? : string, hreStr? : string, kinStr : 'bold' | 'code' | 'italic' | 'link' | 'text', preStr? : string, texStr : string }; // What: Inline Token Type. Why: A line of text is a run of plain, bold, italic, code, and linked pieces. How: This types one piece: its kind, its text, a link's address, and the punctuation a code piece keeps beside it.
 
 type BloRecTyp = // What: Block Record Type. Why: An article is a list of blocks of a few kinds. How: This types each kind of block by its kinStr.
 	| { inlArr : InlTokTyp[], kinStr : 'heading', levNum : 2 | 3 }             // What: Heading Block. Why: Sections are named by headings. How: This holds the heading's level and text.
@@ -46,8 +47,10 @@ type BloRecTyp = // What: Block Record Type. Why: An article is a list of blocks
 
 // #region Constants
 
-const INL_PAT_REG = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(([^)\s]+)\)/g; // What: Inline Pattern Regular Expression. Why: Bold, italic, and links are the only marks inside a line. How: This matches **bold**, *italic*, or [text](address), capturing each one's parts.
-const MED_PAT_REG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;      // What: Media Pattern Regular Expression. Why: A photo or video sits alone on its line. How: This matches ![alt](file "caption"), the caption optional, capturing all three.
+const CLO_PUN_REG = /^[,.;:!?)\]”’"']+/;                                            // What: Closing Punctuation Regular Expression. Why: Punctuation right after a code piece belongs with it. How: This matches the run of closing marks a line's text starts with, such as a comma or a closing bracket.
+const INL_PAT_REG = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`/g; // What: Inline Pattern Regular Expression. Why: Bold, italic, links, and code are the only marks inside a line. How: This matches **bold**, *italic*, [text](address), or `code`, capturing each one's parts, and the scan meets a code mark's opening backtick before any asterisk inside it.
+const MED_PAT_REG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;                // What: Media Pattern Regular Expression. Why: A photo or video sits alone on its line. How: This matches ![alt](file "caption"), the caption optional, capturing all three.
+const OPE_PUN_REG = /[(\[“‘"']+$/;                                                  // What: Opening Punctuation Regular Expression. Why: An opening mark right before a code piece belongs with it. How: This matches the run of opening marks a line's text ends with, such as an opening bracket.
 
 // #endregion Constants
 
@@ -61,9 +64,11 @@ const MED_PAT_REG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;      // Wha
  * parInlFun = Parse Inline Function
  *
  * @summary
- * Splits one line of text into its plain, bold, italic, and linked pieces, in
- * order. Text between the marks becomes plain pieces, and a mark that isn't
- * closed stays plain text, asterisks and all.
+ * Splits one line of text into its plain, bold, italic, code, and linked
+ * pieces, in order. Text between the marks becomes plain pieces, and a mark
+ * that isn't closed stays plain text, asterisks and all. Punctuation touching
+ * a code piece, such as a comma after it, moves into that piece, so the page
+ * can keep the two together.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -114,7 +119,9 @@ function parInlFun ( texLinStr : string ) : InlTokTyp[] {
 
 		else if ( matCurObj[ 2 ] !== undefined ) inlTokArr.push( { kinStr : 'italic', texStr : matCurObj[ 2 ] } ); // What: Italic Push. Why: *text* is italic. How: This adds the second group as an italic piece.
 
-		else inlTokArr.push( { hreStr : matCurObj[ 4 ], kinStr : 'link', texStr : matCurObj[ 3 ] } ); // What: Link Push. Why: [text](address) is a link. How: This adds the third and fourth groups as a link piece.
+		else if ( matCurObj[ 3 ] !== undefined ) inlTokArr.push( { hreStr : matCurObj[ 4 ], kinStr : 'link', texStr : matCurObj[ 3 ] } ); // What: Link Push. Why: [text](address) is a link. How: This adds the third and fourth groups as a link piece.
+
+		else inlTokArr.push( { kinStr : 'code', texStr : matCurObj[ 5 ] } ); // What: Code Push. Why: `text` is something to type exactly, such as a command. How: This adds the fifth group as a code piece.
 
 
 
@@ -136,6 +143,46 @@ function parInlFun ( texLinStr : string ) : InlTokTyp[] {
 
 
 		});
+
+
+	}
+
+
+
+	for ( const [ tokIndNum, inlTokObj ] of inlTokArr.entries() ) { // What: Code Punctuation Loop. Why: A browser may break the line between a code chip and the comma or bracket beside it, leaving the mark alone at a line's start. How: This moves each code piece's touching punctuation into the piece, for the page to keep together.
+
+
+		if ( inlTokObj.kinStr !== 'code' ) continue; // What: Code Piece Guard. Why: Only code pieces keep their punctuation. How: This skips every other piece.
+
+
+
+		const nexTokObj = inlTokArr[ tokIndNum + 1 ];                                                 // What: Next Token Object. Why: Closing punctuation sits in the piece after the code. How: This reads it, if there is one.
+		const preTokObj = inlTokArr[ tokIndNum - 1 ];                                                 // What: Previous Token Object. Why: Opening punctuation sits in the piece before the code. How: This reads it, if there is one.
+		const cloMatArr = nexTokObj?.kinStr === 'text' ? CLO_PUN_REG.exec( nexTokObj.texStr ) : null; // What: Closing Match Array. Why: Only plain text right after the code can hold its closing marks. How: This matches the marks the next text starts with.
+		const opeMatArr = preTokObj?.kinStr === 'text' ? OPE_PUN_REG.exec( preTokObj.texStr ) : null; // What: Opening Match Array. Why: Only plain text right before the code can hold its opening marks. How: This matches the marks the previous text ends with.
+
+
+		if ( cloMatArr ) { // What: Closing Punctuation Check. Why: The code may have no closing marks. How: This moves them only when they matched.
+
+
+			inlTokObj.folStr = cloMatArr[ 0 ]; // What: Following String Assignment. Why: The marks now travel with the code. How: This stores them on the code piece.
+
+			nexTokObj.texStr = nexTokObj.texStr.slice( cloMatArr[ 0 ].length ); // What: Next Text Trim. Why: The marks shouldn't show twice. How: This cuts them from the start of the next text.
+
+
+		}
+
+
+
+		if ( opeMatArr ) { // What: Opening Punctuation Check. Why: The code may have no opening marks. How: This moves them only when they matched.
+
+
+			inlTokObj.preStr = opeMatArr[ 0 ]; // What: Preceding String Assignment. Why: The marks now travel with the code. How: This stores them on the code piece.
+
+			preTokObj.texStr = preTokObj.texStr.slice( 0, preTokObj.texStr.length - opeMatArr[ 0 ].length ); // What: Previous Text Trim. Why: The marks shouldn't show twice. How: This cuts them from the end of the previous text.
+
+
+		}
 
 
 	}

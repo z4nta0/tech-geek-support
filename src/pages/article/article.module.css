@@ -137,10 +137,11 @@
 
 /* #region bodTexDiv */
 
-.bodTexDiv { /* What: Body Text Div. Why: The body's prose is one long run of text, styled through its tags. How: This holds every block; the rules below style each kind. */
+.bodTexDiv { /* What: Body Text Div. Why: The body's prose is one long run of text, styled through its tags. How: This holds every block; the rules below style each kind, and a word too long for the line, such as a web address on a narrow phone, breaks where it must rather than spilling out. */
 
 
-	color : var( --tex-sec-col ); /* Text Secondary Color = #3D3D5C */
+	color         : var( --tex-sec-col ); /* Text Secondary Color = #3D3D5C */
+	overflow-wrap : anywhere;
 
 
 }
@@ -249,6 +250,31 @@
 
 	color       : var( --tex-mai-col ); /* Text Main Color = #1A1A2E */
 	font-weight : 700;
+
+
+}
+
+.bodTexDiv code { /* What: Body Code. Why: A command has to be typed exactly, so it should stand apart from the words around it. How: This sets it in the mono face on a white chip with a hairline border, kept whole on one line where it fits, while a command longer than the line wraps inside its chip rather than running off the screen, even inside a glue span. */
+
+
+	background           : var( --bac-sur-col );                            /* Background Surface Color = #FFFFFF */
+	border               : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = #D8CFBE */
+	border-radius        : var( --rad-bor-xsm );                            /* Radius Border Extra Small ~= 3.572px */
+	color                : var( --tex-mai-col );                            /* Text Main Color = #1A1A2E */
+	display              : inline-block;
+	font-family          : var( --fon-fam-sec );                            /* Font Family Secondary = 'DM Mono', monospace */
+	max-width            : 100%;
+	overflow-wrap        : anywhere;
+	padding              : 0 calc( var( --cdn-pow-004-rec ) * 1em );        /* Core-Design-Number to the Power of 4 Reciprocal ~= 0.325em */
+	white-space          : normal;
+
+
+}
+
+.codGluSpa { /* What: Code Glue Span. Why: A comma or bracket touching a code chip would otherwise be free to start the next line alone. How: This keeps the chip and its punctuation on one line. */
+
+
+	white-space : nowrap;
 
 
 }
