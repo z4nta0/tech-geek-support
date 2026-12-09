@@ -34,7 +34,11 @@ SEO (never the demo treatment), and free.
 - **Audience**: everyday, non-technical people with device problems, and
   people who want to understand what something is or how it works (AI, the
   cloud, ...). Never developers or coding questions, which have far better
-  resources elsewhere, so there are no programming topics.
+  resources elsewhere, so there are no programming topics. Exception
+  (decided by the user 2026-12-09): setting up AI to run on your own
+  computer is in scope, its developer-leaning steps included (WSL, and
+  using a local model in VS Code), since the install is what an everyday
+  reader needs help with; the coding itself stays out.
 - **Feel**: calm and reassuring first, techy but never intimidating, with a
   small touch of whimsy that never undercuts competence.
 - **Pages**: Home, Articles (the help center, each article at its own
