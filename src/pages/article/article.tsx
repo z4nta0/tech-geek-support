@@ -90,10 +90,11 @@ function datForFun ( isoDatStr : string ) : string {
  *
  * @summary
  * Turns one line's pieces into what the page shows: plain text as text, bold
- * as strong, italic as em, and links as links. A link to the site itself
- * (starting with /) moves through the router, and any other address is a
- * plain link that opens in the same tab. Each bold, italic, or link element is
- * keyed by its place in the line.
+ * as strong, code as code, italic as em, and links as links. Code with
+ * punctuation touching it is wrapped with that punctuation in a span kept on
+ * one line. A link to the site itself (starting with /) moves through the
+ * router, and any other address is a plain link that opens in the same tab.
+ * Each element is keyed by its place in the line.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -115,6 +116,24 @@ function renInlFun ( inlTokArr : InlTokTyp[] ) : ReactNode[] {
 
 
 		if ( inlTokObj.kinStr === 'bold' ) return <strong key={ tokIndNum }>{ inlTokObj.texStr }</strong>; // What: Bold Piece Return. Why: Bold sets a word apart from the text around it, such as a label to look for on screen. How: This renders it as strong.
+
+
+
+		if ( inlTokObj.kinStr === 'code' && !inlTokObj.folStr && !inlTokObj.preStr ) return <code key={ tokIndNum }>{ inlTokObj.texStr }</code>; // What: Code Piece Return. Why: Code marks something to type exactly, such as a command. How: This renders it as code, which the module sets in the mono face on a white chip.
+
+
+
+		if ( inlTokObj.kinStr === 'code' ) return ( // What: Glued Code Piece Return. Why: A comma or bracket touching a code chip shouldn't be left alone at a line's start. How: This renders the code with its punctuation inside a span the module keeps on one line.
+
+
+			<span
+				key={ tokIndNum }
+
+				className={ cssModObj.codGluSpa }
+			>{ inlTokObj.preStr }<code>{ inlTokObj.texStr }</code>{ inlTokObj.folStr }</span> // What: Code Glue Span Element. Why: The punctuation touching a code chip belongs with it. How: This holds the opening marks, the code, and the closing marks together.
+
+
+		);
 
 
 

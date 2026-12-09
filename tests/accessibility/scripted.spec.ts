@@ -446,7 +446,8 @@ function stoInfFun () : StoInfTyp | null {
 
 
 	const recCurObj = actCurEle.getBoundingClientRect();                                                                       // What: Rect Current Object. Why: A focused stop has to be on screen and uncovered. How: This measures the stop.
-	const topCurEle = document.elementFromPoint( recCurObj.left + recCurObj.width / 2, recCurObj.top + recCurObj.height / 2 ); // What: Top Current Element. Why: Whatever is drawn on top at the stop's center is what a person sees there. How: This asks the page which element sits at that point.
+	const linRecObj = actCurEle.getClientRects()[ 0 ] ?? recCurObj;                                                            // What: Line Rect Object. Why: A link that wraps onto two lines has a box whose center can fall between its pieces, on the text around it. How: This measures the stop's first line, or its whole box when it has no separate lines.
+	const topCurEle = document.elementFromPoint( linRecObj.left + linRecObj.width / 2, linRecObj.top + linRecObj.height / 2 ); // What: Top Current Element. Why: Whatever is drawn on top at the stop's center is what a person sees there. How: This asks the page for the top element at the middle of the stop's first line.
 
 
 

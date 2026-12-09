@@ -199,6 +199,8 @@ test( 'a topic choice keeps the page in place and the topic in the address, whic
 
 	await curPagObj.evaluate( () => window.scrollTo( { behavior : 'instant', top : 450 } ) ); // What: Page Scroll Call. Why: A visitor reading down the page presses the buttons part way down it. How: This scrolls the page 450px down, past the hero, at once.
 
+	await curPagObj.evaluate( () => Promise.all( document.getAnimations().filter( ( aniEntObj ) => aniEntObj.effect?.getTiming().iterations !== Infinity ).map( ( aniEntObj ) => aniEntObj.finished.catch( () => null ) ) ) ); // What: Animation Finish Wait. Why: WebKit's scroll anchoring can move the page a few pixels while it settles after loading, so the starting place isn't steady until its animations end. How: This waits for every animation that ends, leaving out endless ones and counting a cancelled one as done.
+
 	await curPagObj.evaluate( () => new Promise( ( resFun ) => requestAnimationFrame( () => requestAnimationFrame( resFun ) ) ) ); // What: Two Frame Wait. Why: The scroll should be recorded before the press. How: This waits two animation frames.
 
 
@@ -243,6 +245,8 @@ test( 'a topic choice survives a trip to an article and back, and a router link 
 	await curPagObj.goto( '/articles' ); // What: Articles Open Call. Why: The filter sits on the Articles page. How: This loads it.
 
 	await curPagObj.evaluate( () => window.scrollTo( { behavior : 'instant', top : 450 } ) ); // What: Page Scroll Call. Why: The trip should start part way down the page. How: This scrolls the page 450px down at once.
+
+	await curPagObj.evaluate( () => Promise.all( document.getAnimations().filter( ( aniEntObj ) => aniEntObj.effect?.getTiming().iterations !== Infinity ).map( ( aniEntObj ) => aniEntObj.finished.catch( () => null ) ) ) ); // What: Animation Finish Wait. Why: WebKit's scroll anchoring can move the page a few pixels while it settles after loading, so the starting place isn't steady until its animations end. How: This waits for every animation that ends, leaving out endless ones and counting a cancelled one as done.
 
 	await curPagObj.getByRole( 'button', { name : 'Scams & Safety' } ).dispatchEvent( 'click' ); // What: Topic Click Call. Why: The trip starts from a chosen topic. How: This sends the click straight to the "Scams & Safety" topic, so the page doesn't scroll first.
 

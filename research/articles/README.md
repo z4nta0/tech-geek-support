@@ -1,6 +1,6 @@
 # TechGeek.support Starter Articles
 
-Eleven draft help articles, one per topic, researched on 2026-10-16. Each file holds the publishable article plus a "Research notes (not published)" section with the evidence, sources, version notes, and media ideas.
+Help article drafts: the eleven starters, one per topic, researched on 2026-10-16, and later articles added as they're written. Each file holds the publishable article plus a "Research notes (not published)" section with the evidence, sources, version notes, and media ideas.
 
 | Title | Topic | Slug | Why it was chosen |
 | --- | --- | --- | --- |
@@ -15,6 +15,8 @@ Eleven draft help articles, one per topic, researched on 2026-10-16. Each file h
 | How to Get Back Into Your Gmail or Google Account | Email & Accounts | `how-to-get-back-into-your-gmail-or-google-account` | Password lockouts are the most common support request, and Google offers no phone help, which invites recovery scams. |
 | What to Do About a Fake Virus Warning Pop-Up | Scams & Safety | `what-to-do-about-a-fake-virus-warning-pop-up` | Tech support scams are among the costliest for older adults, and the fake pop-up is the usual entry point. |
 | What Is AI, and Should I Use It? | Understanding Tech | `what-is-ai-and-should-i-use-it` | Pew (2026) found only 23% of adults 65+ have used chatbots and they're the most unsure about AI; it's the "what is this?" question of the moment. |
+| Which Qwen AI Model Can My Computer Run? | Understanding Tech | `which-qwen-ai-model-can-my-computer-run` | Added 2026-12-09 at the owner's request, so readers pick a model size before the install article's download. |
+| How to Install Qwen AI on Your Own Computer | Understanding Tech | `how-to-install-qwen-ai-on-your-own-computer` | Added 2026-12-09 at the owner's request: private, free AI at home on Windows, Mac, Linux, and WSL, plus VS Code. |
 
 ## Method
 

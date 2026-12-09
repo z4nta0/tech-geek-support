@@ -34,7 +34,11 @@ SEO (never the demo treatment), and free.
 - **Audience**: everyday, non-technical people with device problems, and
   people who want to understand what something is or how it works (AI, the
   cloud, ...). Never developers or coding questions, which have far better
-  resources elsewhere, so there are no programming topics.
+  resources elsewhere, so there are no programming topics. Exception
+  (decided by the user 2026-12-09): setting up AI to run on your own
+  computer is in scope, its developer-leaning steps included (WSL, and
+  using a local model in VS Code), since the install is what an everyday
+  reader needs help with; the coding itself stays out.
 - **Feel**: calm and reassuring first, techy but never intimidating, with a
   small touch of whimsy that never undercuts competence.
 - **Pages**: Home, Articles (the help center, each article at its own
@@ -248,7 +252,10 @@ Decided by the user 2026-10-16; the workflow is still being refined.
   headings, paragraphs, numbered steps (`1.`), bullet lists (`-`), tips
   (`> **Tip:** ...`), a photo or video alone on its line (`![alt
   text](photo.webp "Optional caption")`, a `.mp4` making it a video), and
-  inside a line **bold**, *italic*, and `[links](/articles/...)`. An HTML
+  inside a line **bold**, *italic*, `` `code` `` (decided by the user
+  2026-12-09, for anything typed exactly, such as a command, drawn as a white
+  mono chip that keeps a touching comma or bracket on its line), and
+  `[links](/articles/...)`. An HTML
   comment (`<!-- Image: what it should show -->`) is skipped, which keeps a
   reminder of a photo still to add without showing anything.
 - **Photo sizes, still to do** (decided by the user 2026-10-17): the Images
@@ -260,12 +267,15 @@ Decided by the user 2026-10-16; the workflow is still being refined.
   Permissions-Policy turns fullscreen off, which would block a video's
   fullscreen button, so the first article with a video changes it to
   `fullscreen=(self)` and updates the security headers check with it.
-- **Link styles, still to do** (decided by the user 2026-11-16): an article's
-  body links (`.bodLinAnc`) and its "More on this topic" list (`.relLinAnc`)
-  never render yet, since no article holds a link and every topic has one
-  article, so no test reaches their hover, press, and focus feedback. The
-  first article with a body link, or the second on a topic, brings them into
-  the feedback probe's article state; check they pass it then.
+- **Link styles** (decided by the user 2026-11-16, reached 2026-12-09): an
+  article's body links (`.bodLinAnc`) and its "More on this topic" list
+  (`.relLinAnc`) first rendered with the Qwen articles, the first with body
+  links and the first topic with more than one article, so the shared article
+  state moved to the Qwen install article, where the feedback probe reads
+  their hover, press, and focus.
+- **Mac steps unchecked** (2026-12-09): the user vets each article's steps on
+  real machines but has no Mac yet, so the Mac steps (so far the Qwen
+  articles') wait until the user has one.
 
 ## Rebuild
 Done. Built on the `rebuild` branch from TechGeek.dev's configs, released as
@@ -285,9 +295,10 @@ Bing. The test server runs on port 5196 (the sister sites use 5190 through
 Copied from TechGeek.dev on 2026-10-16 and adapted the same day. Playwright
 suites live in `tests/`, one project per suite and engine in
 `tests/playwright.config.ts`, which starts its own dev server on port 5196.
-- **States** (`tests/support/states.ts`): Home, Articles, one article (the slow
-  Wi-Fi one, which has steps, bullets, and tips, standing in for every
-  article, since they share one page), About, Contact, and the 404 at 390px
+- **States** (`tests/support/states.ts`): Home, Articles, one article (the Qwen
+  install one, which has steps, bullets, tips, code, body links, and related
+  articles, standing in for every article, since they share one page; the
+  slow Wi-Fi one until 2026-12-09), About, Contact, and the 404 at 390px
   and 1,440px, plus the phone menu open.
 - **Reachable states** (added 2026-11-15, in the audit, from TechGeek.cards):
   the looks a control leads to and a visitor can stay on live in their own
@@ -305,8 +316,11 @@ suites live in `tests/`, one project per suite and engine in
   one that reaches no stop and lists every enabled, drawn, non-inert element
   from its first stop on that Tab never reached (only the open dialog's while
   a modal dialog is open), a start already showing the keyboard's ring
-  counting as the first stop; and the reduced motion check records every
-  lasting animation and transition from the start of the load.
+  counting as the first stop, and judging whether a stop is covered at the
+  middle of its first line, since a link that wraps (the first came with the
+  Qwen articles, 2026-12-09) has a box whose middle falls between its pieces;
+  and the reduced motion check records every lasting animation and transition
+  from the start of the load.
 - **SEO** reads the article list through `scripts/article-files.ts`, so a new
   article is checked (head, raw preview tags, Article data, sitemap entry,
   preview image) without editing the suite. The raw page checks (Home's title
