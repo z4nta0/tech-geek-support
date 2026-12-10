@@ -35,10 +35,12 @@ import type { Plugin    } from 'vite';                       // What: Plugin. Wh
  * title, description, link preview, and structured data, since link scrapers
  * read only a page's raw HTML, and lists every article in the sitemap: the
  * dev server serves both that way, and the build writes the copies, the
- * rewrite rules that serve them, and the fuller sitemap. It ships every asset
- * as its own file rather than inlining small ones, which the security policy
- * would refuse, and keeps the dev server's file watcher off folders that hold
- * no app code, such as the test output. Every other setting stays at Vite's
+ * rewrite rules that serve them, and the fuller sitemap. Both also serve
+ * llms.txt, the site's summary for AI assistants. The built page preloads its
+ * fonts. It ships every asset as its own file rather than inlining small ones,
+ * which the security policy would refuse, with a source map beside each
+ * script, and keeps the dev server's file watcher off folders that hold no
+ * app code, such as the test output. Every other setting stays at Vite's
  * default, including copying the files in public/ (the icons, the social
  * images, the crawler files, and Netlify's _headers and _redirects) into the
  * build untouched.
@@ -172,6 +174,118 @@ const artTagFun = ( htmTexStr : string, artFilObj : ArtFilTyp ) : string => { //
 
 
 
+// #region fonPreFun
+
+/**
+ * fonPreFun = Font Preload Function
+ *
+ * @summary
+ * Builds the Vite plugin that has the shipped page fetch the site's fonts
+ * alongside its stylesheet. The fonts are named only inside the stylesheet,
+ * so the browser otherwise finds them only once the stylesheet has arrived,
+ * a step later, and the text waits on them. For production builds only, this
+ * adds a preload of every font file in the bundle to the page's head, in the
+ * CORS mode a font face fetches in, so the preload is the copy the page uses.
+ * The article pages are copies of this page, so they carry it too.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The plugin object, for the config's plugins array.
+ *
+ * @example
+ * ```ts
+ * fonPreFun() // => { apply, name, transformIndexHtml }
+ * ```
+ *
+*/
+
+const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The text shouldn't wait for the stylesheet before its fonts start loading. How: This returns a build-only Vite plugin that preloads the fonts from the page itself.
+
+
+	apply : 'build',        // What: Apply. Why: Only a build knows the fonts' hashed names. How: This runs the plugin only during a production build.
+	name  : 'font-preload', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
+
+	transformIndexHtml : ( htmTexStr, cotIndObj ) => ({ // What: Transform Index HTML Hook. Why: The preload belongs in the page's head. How: This keeps the page and adds a tag for each font in the bundle.
+
+
+		html : htmTexStr, // What: HTML. Why: The page itself stays as it is. How: This hands it back unchanged.
+		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => bunFilStr.endsWith( '.woff2' ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Each font the stylesheet loads should start loading with the page. How: This adds a preload link for each built font file, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
+
+
+	})
+
+
+});
+
+// #endregion fonPreFun
+
+
+
+// #region llmTexFun
+
+/**
+ * llmTexFun = Large-Language-Model Text Function
+ *
+ * @summary
+ * Builds the site's llms.txt, a Markdown summary of the site for AI
+ * assistants, which can read it to learn what a site holds before they read
+ * its pages. It opens with the site's name and a one-line summary, then links
+ * each of the main pages with a line on what it holds, then each article with
+ * its own summary. The articles come from their files, so the list never
+ * falls behind them.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The file's text.
+ *
+ * @example
+ * ```ts
+ * llmTexFun() // => '# TechGeek.support\n\n> Free, friendly tech help ...'
+ * ```
+ *
+*/
+
+const llmTexFun = () : string => { // What: Large-Language-Model Text Function. Why: AI assistants look for llms.txt to learn what a site holds. How: This writes the site's summary and links as Markdown.
+
+
+	const artLinArr = ART_FIL_ARR.map( ( artFilObj ) => `- [${ artFilObj.titStr }](${ LIV_URL_STR }articles/${ artFilObj.ideStr }): ${ artFilObj.sumStr }` ); // What: Article Line Array. Why: Each article is worth reading on its own. How: This links each one with its summary.
+
+	const pagLinArr = [ // What: Page Line Array. Why: Each main page gets a line saying what it holds. How: Each row is a Markdown link and its description.
+
+
+		`- [Home](${ LIV_URL_STR }): What the site is, its topics, its newest articles, and how asking a question works.`,  // What: Home Line. Why: Home introduces the site. How: This links it.
+		`- [Articles](${ LIV_URL_STR }articles): Every help article, with a filter by topic.`,                              // What: Articles Line. Why: The help center is the way into every article. How: This links it.
+		`- [About](${ LIV_URL_STR }about): Who answers the questions, what the site promises, and how it treats privacy.`,  // What: About Line. Why: A reader may want to know who's behind the help. How: This links it.
+		`- [Contact](${ LIV_URL_STR }contact): The form for asking a question, which is free and answered within 24 hours.` // What: Contact Line. Why: Asking a question is the site's main action. How: This links it.
+
+
+	];
+
+
+
+	return `${ [ // What: Text Return. Why: The file reads as one Markdown document. How: This joins the title, the summary, and both lists with blank lines between them, and ends with a newline.
+
+
+		'# TechGeek.support', // What: Title Line. Why: The llms.txt format opens with the site's name as its one top heading. How: This names the site.
+		'> Free, friendly tech help for everyday people, with step-by-step articles and a real answer to any question within 24 hours.',    // What: Summary Line. Why: The format follows the title with a short summary in a quote. How: This sums the site up.
+		'The articles are written in plain words for people who are not technical. All help is free, and no question is too small to ask.', // What: Detail Line. Why: An assistant should know who the articles are for. How: This says so in a sentence or two.
+		`## Pages\n\n${ pagLinArr.join( '\n' ) }`,                                                                                          // What: Pages Section. Why: The main pages come first. How: This lists them under their own heading.
+		`## Articles\n\n${ artLinArr.join( '\n' ) }`                                                                                        // What: Articles Section. Why: The articles are most of what the site holds. How: This lists them under their own heading.
+
+
+	].join( '\n\n' ) }\n`;
+
+
+};
+
+// #endregion llmTexFun
+
+
+
 // #region minHtmFun
 
 /**
@@ -284,7 +398,8 @@ const sitXmlFun = ( xmlTexStr : string ) : string => xmlTexStr.replace( /\n*<\/u
  * articles/<address>.html, through artTagFun, puts a rewrite rule for each
  * article's address ahead of the site's catch-all in _redirects, so Netlify
  * serves the article's own page while every other path still loads index.html,
- * and adds the articles to the built sitemap.
+ * and adds the articles to the built sitemap. Both ways it also serves
+ * llms.txt, from llmTexFun.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -311,7 +426,7 @@ const artPagFun = () : Plugin => { // What: Article Pages Function. Why: Link sc
 
 		name : 'article-pages', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
 
-		closeBundle : async () => { // What: Close Bundle Hook. Why: The article pages copy the built page, which exists only once the build is written. How: This writes each article's page, its rewrite rules, and the fuller sitemap after the build.
+		closeBundle : async () => { // What: Close Bundle Hook. Why: The article pages copy the built page, which exists only once the build is written. How: This writes each article's page, the AI summary, the rewrite rules, and the fuller sitemap after the build.
 
 
 			if ( !buiRecObj.buiBoo ) return; // What: Build Guard. Why: The dev server writes nothing. How: This returns early outside a build.
@@ -329,6 +444,7 @@ const artPagFun = () : Plugin => { // What: Article Pages Function. Why: Link sc
 
 			await Promise.all( ART_FIL_ARR.map( ( artFilObj ) => writeFile( resolve( buiRecObj.outStr, 'articles', `${ artFilObj.ideStr }.html` ), artTagFun( indHtmStr, artFilObj ) ) ) ); // What: Article Pages Write. Why: Each article needs its own page. How: This writes one tagged copy of the built page per article.
 
+			await writeFile( resolve( buiRecObj.outStr, 'llms.txt' ), llmTexFun() );        // What: AI Summary Write. Why: AI assistants look for llms.txt at the site's root. How: This writes the site's summary into the build.
 			await writeFile( redPatStr, `# What: Article Page Rules. Why: Each article's address serves its own page, which carries its link preview. How: These rewrite each article's address to its page, ahead of the catch-all.\n${ artRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The article rules must come before the catch-all, which would otherwise answer every article's address. How: This writes them ahead of the existing rules.
 			await writeFile( sitPatStr, sitXmlFun( await readFile( sitPatStr, 'utf8' ) ) ); // What: Sitemap Write. Why: Crawlers should find every article. How: This rewrites the built sitemap with the articles added.
 
@@ -351,7 +467,23 @@ const artPagFun = () : Plugin => { // What: Article Pages Function. Why: Link sc
 
 		},
 
-		configureServer : ( serInsObj ) => { // What: Configure Server Hook. Why: The dev server should serve the sitemap the build writes, so it matches what ships. How: This answers the sitemap's address itself, ahead of Vite's own file serving.
+		configureServer : ( serInsObj ) => { // What: Configure Server Hook. Why: The dev server should serve the sitemap and llms.txt the build writes, so both match what ships. How: This answers their addresses itself, ahead of Vite's own file serving.
+
+
+			serInsObj.middlewares.use( ( reqInsObj, resInsObj, nexMidFun ) => { // What: AI Summary Middleware. Why: No llms.txt file exists in public/, since it's built from the articles. How: This answers its address with the summary, as text, and passes every other request on.
+
+
+				if ( reqInsObj.url !== '/llms.txt' ) return nexMidFun(); // What: Other Request Guard. Why: Only llms.txt is answered here. How: This hands any other request on.
+
+
+
+				resInsObj.setHeader( 'Content-Type', 'text/plain; charset=utf-8' ); // What: Content Type Header. Why: The file is plain text, as Netlify serves it. How: This marks the reply.
+
+				resInsObj.end( llmTexFun() ); // What: AI Summary Reply. Why: The reply carries every page and article. How: This sends the summary.
+
+
+			} );
+
 
 
 			serInsObj.middlewares.use( async ( reqInsObj, resInsObj, nexMidFun ) => { // What: Sitemap Middleware. Why: The sitemap in public/ lists only the site's own pages. How: This answers the sitemap's address with the articles added, as XML, and passes every other request on.
@@ -393,12 +525,12 @@ const artPagFun = () : Plugin => { // What: Article Pages Function. Why: Link sc
 // #endregion artPagFun
 
 
-const VIT_CON_OBJ = defineConfig({ // What: Vite Config Object. Why: Vite reads its whole configuration from this file's default export. How: This builds the config, including the minHtmFun and artPagFun plugins above.
+const VIT_CON_OBJ = defineConfig({ // What: Vite Config Object. Why: Vite reads its whole configuration from this file's default export. How: This builds the config, including the plugins above.
 
 
-	build   : { assetsInlineLimit : 0 },                                                   // What: Build. Why: Vite inlines any asset under 4 KB as a data: URI, which the Content-Security-Policy refuses as an image source, so the Contact select's arrow would vanish. How: This turns inlining off, so every asset ships as its own file on the site's own origin.
+	build   : { assetsInlineLimit : 0, sourcemap : true },                                 // What: Build. Why: Vite inlines any asset under 4 KB as a data: URI, which the Content-Security-Policy refuses as an image source, so the Contact select's arrow would vanish, and a live error is easier to trace in readable source, which is public on GitHub already. How: This turns inlining off, so every asset ships as its own file on the site's own origin, and writes a source map beside each script, which browsers fetch only for their developer tools.
 	css     : { modules : { localsConvention : 'camelCaseOnly' } },                        // What: CSS. Why: CSS modules expose each class name as a camelCase key only, so every module reads the same way, per the CSS modules rules. How: This sets the locals convention.
-	plugins : [ reaPluFun(), minHtmFun(), artPagFun() ],                                   // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React, the page minifier, and the article pages, which copy the page after the minifier has compacted it.
+	plugins : [ reaPluFun(), fonPreFun(), minHtmFun(), artPagFun() ],                      // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React, the font preload, the page minifier, and the article pages, which copy the page after the minifier has compacted it.
 	server  : { watch : { ignored : [ '**/*.log', '**/dist/**', '**/tests/output/**' ] } } // What: Server. Why: A test run writes thousands of trace frames into the test output, which kept every dev server watching the project busy for hours (measured 2026-11-13 in tech-geek-cards), and none of these folders hold app code. How: This keeps the file watcher off logs, the build, and the test output.
 
 

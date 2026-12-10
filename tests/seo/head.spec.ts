@@ -38,8 +38,9 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The head helpe
  * the articles last with their dates. Home's raw page and every article's,
  * read from the build, carry a complete set of link preview tags with absolute
  * addresses, the article's own title, description, address, and image, and
- * every preview image is served at 1,200x630 under 300 KB. Adapted from
- * TechGeek.cards.
+ * every preview image is served at 1,200x630 under 300 KB. The build's
+ * llms.txt links every indexed page, and its raw page preloads every font.
+ * Adapted from TechGeek.cards.
  *
  * Sections:
  *  - Constants
@@ -565,6 +566,39 @@ test( 'every link preview image is 1,200x630 and under 300 KB', async ( { reques
 
 
 	}
+
+
+} );
+
+
+
+test( 'llms.txt sums up the site and links every indexed page', async ( { request : reqCotObj } ) => { // What: AI Summary Test. Why: AI assistants can read llms.txt to learn what the site holds, and a page it leaves out may go unread. How: This fetches the built file and checks its opening lines and that it links every indexed page by its canonical address.
+
+
+	const llmTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/llms.txt` ) ).text(); // What: Large-Language-Model Text String. Why: The file is written by the build, so it's read from what ships. How: This fetches it from the preview server.
+
+
+	expect( llmTexStr ).toMatch( /^# TechGeek\.support\n\n> \S/ ); // What: Opening Lines Assertion. Why: The format opens with one top heading naming the site, then a summary in a quote. How: This checks the file starts with both.
+	expect( [ ...llmTexStr.matchAll( /\]\(([^)]+)\)/g ) ].map( ( linMatArr ) => linMatArr[ 1 ] ) ).toEqual( PAG_HEA_ARR.flatMap( ( heaRowObj ) => heaRowObj.canStr ?? [] ) ); // What: Linked Pages Assertion. Why: Every indexed page should be listed, and nothing else. How: This checks the file's links equal the indexed pages' canonical addresses, in order.
+
+
+} );
+
+
+
+test( 'the raw page preloads every font', async ( { request : reqCotObj } ) => { // What: Font Preload Test. Why: A font named only inside the stylesheet starts loading a step late, so the text waits on it. How: This fetches the built page and its stylesheet and checks the page preloads each font the stylesheet names, in the mode a font loads in.
+
+
+	const rawHtmStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/` ) ).text();                                                                        // What: Raw HTML String. Why: The preloads are added to the built page. How: This fetches it without a browser.
+	const styTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }${ rawHtmStr.match( /\/assets\/[^"']+\.css/ )?.[ 0 ] ?? '/missing.css' }` ) ).text(); // What: Style Text String. Why: The stylesheet says which fonts the site uses. How: This fetches the one the page links.
+
+	const fonUrlArr = [ ...new Set( Array.from( styTexStr.matchAll( /\/assets\/[^"')]+\.woff2/g ), ( fonMatArr ) => fonMatArr[ 0 ] ) ) ].sort();                                                        // What: Font URL Array. Why: Each font needs a preload. How: This lists each font file the stylesheet names once.
+	const preTagArr = Array.from( rawHtmStr.matchAll( /<link\b[^>]*\brel=["']preload["'][^>]*>/g ), ( tagMatArr ) => tagMatArr[ 0 ] ).filter( ( tagCurStr ) => /\bas=["']font["']/.test( tagCurStr ) ); // What: Preload Tag Array. Why: Each preload is checked against its font. How: This reads the page's font preload tags.
+
+
+	expect( fonUrlArr.length ).toBeGreaterThan( 0 );                                                                      // What: Fonts Found Assertion. Why: An empty list would match an empty page. How: This checks the stylesheet names at least one font.
+	expect( preTagArr.map( ( tagCurStr ) => tagCurStr.match( /\/assets\/[^"']+/ )?.[ 0 ] ).sort() ).toEqual( fonUrlArr ); // What: Fonts Preloaded Assertion. Why: A font left out waits on the stylesheet. How: This checks the preloads name exactly the stylesheet's fonts.
+	expect( preTagArr.filter( ( tagCurStr ) => !/\bcrossorigin\b/.test( tagCurStr ) ) ).toEqual( [] );                    // What: Preload Mode Assertion. Why: A font face fetches in CORS mode, so a preload without it downloads a second copy. How: This lists any preload missing the attribute.
 
 
 } );
