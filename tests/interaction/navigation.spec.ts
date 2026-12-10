@@ -3,8 +3,9 @@
 
 // #region Imports
 
-import { expect } from '@playwright/test'; // What: Expect. Why: Each check passes only when the page lands where it should. How: This asserts on what each check reads.
-import { test   } from '@playwright/test'; // What: Test. Why: Each navigation case is its own test. How: This declares them.
+import { expect    } from '@playwright/test';     // What: Expect. Why: Each check passes only when the page lands where it should. How: This asserts on what each check reads.
+import { opePagFun } from '../support/states.ts'; // What: Open Page Function. Why: A page renders once its own code has loaded, which can be after the load event. How: This opens a page and waits until it has rendered.
+import { test      } from '@playwright/test';     // What: Test. Why: Each navigation case is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive a Playwright page. How: This types their page parameters.
@@ -239,7 +240,7 @@ for ( const [ froIndNum, froLinObj ] of PAG_LIN_ARR.entries() ) { // What: Start
 
 		await curPagObj.setViewportSize( { height : 900, width : 1440 } ); // What: Desktop Viewport Call. Why: The check runs at desktop width, where the footer sets its brand, links, and copyright in three columns. How: This sizes the page before it loads.
 
-		await curPagObj.goto( froLinObj.patStr ); // What: Start Page Navigation. Why: The check starts on its page. How: This loads it.
+		await opePagFun( curPagObj, froLinObj.patStr ); // What: Start Page Navigation. Why: The check starts on its page. How: This loads it.
 
 
 		const botTopNum = await botScrFun( curPagObj ); // What: Bottom Top Number. Why: The click happens where the footer is. How: This scrolls to the end of the page and reads how far down it sits.
@@ -265,7 +266,7 @@ test( "the current page's own bar link scrolls back to the top", async ( { page 
 
 	await curPagObj.setViewportSize( { height : 900, width : 1440 } ); // What: Desktop Viewport Call. Why: The bar shows its links at desktop width. How: This sizes the page before it loads.
 
-	await curPagObj.goto( '/about' ); // What: About Page Navigation. Why: About is long enough to scroll well down. How: This loads it.
+	await opePagFun( curPagObj, '/about' ); // What: About Page Navigation. Why: About is long enough to scroll well down. How: This loads it.
 
 
 	const botTopNum = await botScrFun( curPagObj ); // What: Bottom Top Number. Why: The click should come from far down the page. How: This scrolls to the end of the page and reads how far down it sits.
@@ -531,7 +532,7 @@ for ( const { labStr : pagLabStr, patStr : rouPatStr } of [ ...PAG_LIN_ARR, { la
 
 		await curPagObj.setViewportSize( { height : 900, width : 1440 } ); // What: Desktop Viewport Call. Why: At desktop width the bar shows all its links, the most a keyboard user would Tab past. How: This sizes the page before it loads.
 
-		await curPagObj.goto( rouPatStr ); // What: Page Navigation. Why: The skip link is checked on each page. How: This loads the page.
+		await opePagFun( curPagObj, rouPatStr ); // What: Page Navigation. Why: The skip link is checked on each page. How: This loads the page.
 
 		await expect( curPagObj.getByRole( 'heading', { level : 1 } ) ).toBeVisible(); // What: Ready Assertion. Why: The first Tab should land once the page has drawn. How: This waits for the page's heading.
 
@@ -580,7 +581,7 @@ test( 'an article card opens its article, and the article leads back to its topi
 
 	await curPagObj.setViewportSize( { height : 900, width : 1440 } ); // What: Desktop Viewport Call. Why: The check runs at desktop width, where the help card sits beside the list. How: This sizes the page before it loads.
 
-	await curPagObj.goto( '/articles' ); // What: Articles Navigation. Why: The trip starts from the list of articles. How: This loads the Articles page.
+	await opePagFun( curPagObj, '/articles' ); // What: Articles Navigation. Why: The trip starts from the list of articles. How: This loads the Articles page.
 
 	await curPagObj.evaluate( () => document.documentElement.setAttribute( 'data-test-reload-marker', '' ) ); // What: Reload Marker Call. Why: A reload would build a fresh document without the mark. How: This sets a presence-only attribute on the root element.
 

@@ -6,6 +6,7 @@
 import { ART_FIL_ARR } from '../../scripts/article-files.ts'; // What: Article File Array. Why: Every article's own page carries its own head and link preview. How: The tests check one page and one image per article.
 import { artTitFun   } from '../../src/ui/article-title.ts';  // What: Article Title Function. Why: An article's page title follows the site's 60-character rule. How: The rows name each article's page through it.
 import { expect      } from '@playwright/test';               // What: Expect. Why: Each check passes only when the page says what it should. How: This asserts on what each check reads, such as the page's head.
+import { opePagFun   } from '../support/states.ts';           // What: Open Page Function. Why: A page renders once its own code has loaded, which can be after the load event. How: This opens a page and waits until it has rendered.
 import { test        } from '@playwright/test';               // What: Test. Why: Each page and each file is its own test. How: This declares them.
 
 
@@ -38,8 +39,10 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The head helpe
  * the articles last with their dates. Home's raw page and every article's,
  * read from the build, carry a complete set of link preview tags with absolute
  * addresses, the article's own title, description, address, and image, and
- * every preview image is served at 1,200x630 under 300 KB. Adapted from
- * TechGeek.cards.
+ * every preview image is served at 1,200x630 under 300 KB. The build's
+ * llms.txt links every indexed page, its raw page preloads every font, and
+ * every article's raw page preloads the article's text.
+ * Adapted from TechGeek.cards.
  *
  * Sections:
  *  - Constants
@@ -388,7 +391,7 @@ for ( const heaRowObj of PAG_HEA_ARR ) { // What: Page Head Loop. Why: Every pag
 	test( `${ heaRowObj.patStr } has the right head`, async ( { page : curPagObj } ) => { // What: Page Head Test. Why: Each page should say what it is and whether it belongs in search results. How: This loads the page and checks its head.
 
 
-		await curPagObj.goto( heaRowObj.patStr ); // What: Page Open Call. Why: The check starts on its page. How: This loads it.
+		await opePagFun( curPagObj, heaRowObj.patStr ); // What: Page Open Call. Why: The check starts on its page. How: This loads it.
 
 		await heaCheFun( curPagObj, heaRowObj ); // What: Head Check Call. Why: The page's head is checked against its row. How: This runs every head check.
 
@@ -549,6 +552,26 @@ for ( const artFilObj of ART_FIL_ARR ) { // What: Article Data Loop. Why: Every 
 
 
 
+for ( const artFilObj of ART_FIL_ARR ) { // What: Article Files Loop. Why: Every article's text is a file of its own. How: This declares one test per article.
+
+
+	test( `/articles/${ artFilObj.ideStr } raw page loads its own files early`, async ( { request : reqCotObj } ) => { // What: Article Files Test. Why: Without the tags, a slow phone asks for an article's files only once the app's script has run. How: This fetches the article's built page, then every script it preloads, and checks one of them holds the article's own text.
+
+
+		const rawHtmStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/articles/${ artFilObj.ideStr }` ) ).text(); // What: Raw HTML String. Why: The tags are added to the article's own page. How: This fetches it without a browser.
+		const scrTexArr = await Promise.all( Array.from( rawHtmStr.matchAll( /rel=["']modulepreload["'][^>]*href=["']([^"']+)/g ), async ( tagMatArr ) => ( await reqCotObj.get( `${ PRE_URL_STR }${ tagMatArr[ 1 ] }` ) ).text() ) ); // What: Script Text Array. Why: The article's text is recognized by what it holds. How: This fetches each preloaded script.
+
+
+		expect( scrTexArr.filter( ( scrTexStr ) => scrTexStr.includes( `published: ${ artFilObj.pubStr }` ) && scrTexStr.includes( artFilObj.sumStr.split( "'" )[ 0 ] ) ).length ).toBe( 1 ); // What: Article Text Assertion. Why: The page needs its own article's text and no other's. How: This checks exactly one preloaded script holds a front matter with the article's date and summary, up to any apostrophe, which a script may escape.
+
+
+	} );
+
+
+}
+
+
+
 test( 'every link preview image is 1,200x630 and under 300 KB', async ( { request : reqCotObj } ) => { // What: Preview Images Test. Why: The tags promise each image's size, and the site keeps preview images under 300 KB, the limit the Social Previews rule sets. How: This fetches every preview image and checks its type, its 1,200 by 630 size, and its bytes against the limit.
 
 
@@ -565,6 +588,39 @@ test( 'every link preview image is 1,200x630 and under 300 KB', async ( { reques
 
 
 	}
+
+
+} );
+
+
+
+test( 'llms.txt sums up the site and links every indexed page', async ( { request : reqCotObj } ) => { // What: AI Summary Test. Why: AI assistants can read llms.txt to learn what the site holds, and a page it leaves out may go unread. How: This fetches the built file and checks its opening lines and that it links every indexed page by its canonical address.
+
+
+	const llmTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/llms.txt` ) ).text(); // What: Large-Language-Model Text String. Why: The file is written by the build, so it's read from what ships. How: This fetches it from the preview server.
+
+
+	expect( llmTexStr ).toMatch( /^# TechGeek\.support\n\n> \S/ ); // What: Opening Lines Assertion. Why: The format opens with one top heading naming the site, then a summary in a quote. How: This checks the file starts with both.
+	expect( [ ...llmTexStr.matchAll( /\]\(([^)]+)\)/g ) ].map( ( linMatArr ) => linMatArr[ 1 ] ) ).toEqual( PAG_HEA_ARR.flatMap( ( heaRowObj ) => heaRowObj.canStr ?? [] ) ); // What: Linked Pages Assertion. Why: Every indexed page should be listed, and nothing else. How: This checks the file's links equal the indexed pages' canonical addresses, in order.
+
+
+} );
+
+
+
+test( 'the raw page preloads every font', async ( { request : reqCotObj } ) => { // What: Font Preload Test. Why: A font named only inside the stylesheet starts loading a step late, so the text waits on it. How: This fetches the built page and its stylesheet and checks the page preloads each font the stylesheet names, in the mode a font loads in.
+
+
+	const rawHtmStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/` ) ).text();                                                                        // What: Raw HTML String. Why: The preloads are added to the built page. How: This fetches it without a browser.
+	const styTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }${ rawHtmStr.match( /\/assets\/[^"']+\.css/ )?.[ 0 ] ?? '/missing.css' }` ) ).text(); // What: Style Text String. Why: The stylesheet says which fonts the site uses. How: This fetches the one the page links.
+
+	const fonUrlArr = [ ...new Set( Array.from( styTexStr.matchAll( /\/assets\/[^"')]+\.woff2/g ), ( fonMatArr ) => fonMatArr[ 0 ] ) ) ].sort();                                                        // What: Font URL Array. Why: Each font needs a preload. How: This lists each font file the stylesheet names once.
+	const preTagArr = Array.from( rawHtmStr.matchAll( /<link\b[^>]*\brel=["']preload["'][^>]*>/g ), ( tagMatArr ) => tagMatArr[ 0 ] ).filter( ( tagCurStr ) => /\bas=["']font["']/.test( tagCurStr ) ); // What: Preload Tag Array. Why: Each preload is checked against its font. How: This reads the page's font preload tags.
+
+
+	expect( fonUrlArr.length ).toBeGreaterThan( 0 );                                                                      // What: Fonts Found Assertion. Why: An empty list would match an empty page. How: This checks the stylesheet names at least one font.
+	expect( preTagArr.map( ( tagCurStr ) => tagCurStr.match( /\/assets\/[^"']+/ )?.[ 0 ] ).sort() ).toEqual( fonUrlArr ); // What: Fonts Preloaded Assertion. Why: A font left out waits on the stylesheet. How: This checks the preloads name exactly the stylesheet's fonts.
+	expect( preTagArr.filter( ( tagCurStr ) => !/\bcrossorigin\b/.test( tagCurStr ) ) ).toEqual( [] );                    // What: Preload Mode Assertion. Why: A font face fetches in CORS mode, so a preload without it downloads a second copy. How: This lists any preload missing the attribute.
 
 
 } );

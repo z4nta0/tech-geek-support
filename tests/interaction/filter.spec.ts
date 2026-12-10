@@ -3,8 +3,9 @@
 
 // #region Imports
 
-import { expect } from '@playwright/test'; // What: Expect. Why: Each check passes only when the list arrives as it should. How: This asserts on what the list, count, and live region show.
-import { test   } from '@playwright/test'; // What: Test. Why: Each motion setting is its own test. How: This declares them.
+import { expect    } from '@playwright/test';     // What: Expect. Why: Each check passes only when the list arrives as it should. How: This asserts on what the list, count, and live region show.
+import { opePagFun } from '../support/states.ts'; // What: Open Page Function. Why: A page renders once its own code has loaded, which can be after the load event. How: This opens a page and waits until it has rendered.
+import { test      } from '@playwright/test';     // What: Test. Why: Each motion setting is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers read a Playwright page. How: This types their page parameter.
@@ -158,7 +159,7 @@ for ( const redMotBoo of [ false, true ] ) { // What: Motion Loop. Why: The list
 
 
 
-		await curPagObj.goto( '/articles' ); // What: Articles Open Call. Why: The filter sits on the Articles page. How: This loads it.
+		await opePagFun( curPagObj, '/articles' ); // What: Articles Open Call. Why: The filter sits on the Articles page. How: This loads it.
 
 		expect( ( await parStaFun( curPagObj ) ).slice( 0, 2 ).map( ( parStaObj ) => parStaObj.aniStr.includes( 'resultSwapFadeUp' ) ) ).toEqual( [ false, false ] ); // What: No Load Fade Assertion. Why: The page's own entrance already plays, so the list shouldn't fade again before a choice. How: This checks neither the count nor the list carries the results' fade.
 
@@ -195,7 +196,7 @@ test( 'a topic choice keeps the page in place and the topic in the address, whic
 
 	await curPagObj.setViewportSize( { height : 844, width : 390 } ); // What: Phone Viewport Call. Why: A jump to the top hides the list most on a phone. How: This sets a phone-sized window.
 
-	await curPagObj.goto( '/articles' ); // What: Articles Open Call. Why: The filter sits on the Articles page. How: This loads it.
+	await opePagFun( curPagObj, '/articles' ); // What: Articles Open Call. Why: The filter sits on the Articles page. How: This loads it.
 
 	await curPagObj.evaluate( () => window.scrollTo( { behavior : 'instant', top : 450 } ) ); // What: Page Scroll Call. Why: A visitor reading down the page presses the buttons part way down it. How: This scrolls the page 450px down, past the hero, at once.
 
@@ -242,7 +243,7 @@ test( 'a topic choice survives a trip to an article and back, and a router link 
 
 	await curPagObj.setViewportSize( { height : 844, width : 390 } ); // What: Phone Viewport Call. Why: A lost place shows most on a phone. How: This sets a phone-sized window.
 
-	await curPagObj.goto( '/articles' ); // What: Articles Open Call. Why: The filter sits on the Articles page. How: This loads it.
+	await opePagFun( curPagObj, '/articles' ); // What: Articles Open Call. Why: The filter sits on the Articles page. How: This loads it.
 
 	await curPagObj.evaluate( () => window.scrollTo( { behavior : 'instant', top : 450 } ) ); // What: Page Scroll Call. Why: The trip should start part way down the page. How: This scrolls the page 450px down at once.
 

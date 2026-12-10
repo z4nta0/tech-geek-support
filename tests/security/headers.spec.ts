@@ -8,6 +8,7 @@ import { execFileSync  } from 'node:child_process';             // What: Exec Fi
 import { expect        } from '@playwright/test';               // What: Expect. Why: Each check passes only when the policy and the build are what they should be. How: This asserts on what each check reads, such as the audit's counts.
 import { fileURLToPath } from 'node:url';                       // What: File URL To Path. Why: The repo root npm works from sits two folders above this file, with the build folder, dist/, inside it. How: This turns each one's URL into a path.
 import { heaAllFun     } from '../support/headers.ts';          // What: Headers All Function. Why: The checks test the policy Netlify really sends. How: This reads the /* block of public/_headers.
+import { heaPatFun     } from '../support/headers.ts';          // What: Headers Path Function. Why: An asset and a page are cached differently. How: This reads the built headers one path gets.
 import { join          } from 'node:path';                      // What: Join. Why: A built file's path is its folder plus its name. How: This joins them with the right separator.
 import { readdirSync   } from 'node:fs';                        // What: Read Directory Sync. Why: Every built text file is searched for secrets. How: This lists the build folder's entries, recursively.
 import { readFileSync  } from 'node:fs';                        // What: Read File Sync. Why: Each built file's text is searched. How: This reads a built file.
@@ -26,14 +27,16 @@ import { test          } from '@playwright/test';               // What: Test. W
  * the Chromium project only, since a file reads the same in every engine. The
  * headers public/_headers sends have to hold the site to its own strict
  * policy, such as refusing framing. The production build, which the preview
- * server builds before the run, has to hand every unknown path to the app with
- * a 200 after every article's own rule, so the 404 page shows on the live
- * site, and hold no private key or provider token. npm audit has to find no
- * high or critical advisory in the shipped dependencies, and skips with a
- * message when npm can't be reached.
+ * server builds before the run, has to let browsers keep its assets, but not
+ * its pages, for a year, hand every unknown path to the app with a 200 after
+ * every article's own rule, so the 404 page shows on the live site, answer
+ * 404 in the folder AI tools read manifests from, and hold no private key or
+ * provider token. npm audit has to find no high or critical advisory in the
+ * shipped dependencies, and skips with a message when npm can't be reached.
  *
  * Sections:
  *  - Constants
+ *  - Helpers
  *  - Module Init
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -63,6 +66,14 @@ const SEC_PAT_ARR = [ // What: Secret Pattern Array. Why: A key pasted into the 
 ];
 
 // #endregion Constants
+
+
+
+// #region Helpers
+
+const rulFieFun = () : string[][] => readFileSync( RED_FIL_STR, 'utf8' ).split( '\n' ).map( ( linCurStr ) => linCurStr.trim() ).filter( ( linCurStr ) => linCurStr && !linCurStr.startsWith( '#' ) ).map( ( linCurStr ) => linCurStr.split( /\s+/ ) ); // What: Rule Field Function. Why: Netlify reads the file's rules top to bottom and ignores comments and blank lines. How: This reads the built dist/_redirects and splits each rule line into its path, target, and status.
+
+// #endregion Helpers
 
 
 
@@ -128,13 +139,37 @@ test( 'the other hardening headers are set', () => { // What: Hardening Headers 
 test( 'every unknown path falls back to the app, which shows the 404 page', () => { // What: Fallback Rule Test. Why: Netlify answers a path with no file of its own with its own error page unless a rule hands it to the app, while the dev and preview servers fall back on their own, so the page suites can't tell. How: This reads the built dist/_redirects, checks its last rule rewrites every path to index.html with a 200, and checks every article's rule sits ahead of it.
 
 
-	const rulLisArr = readFileSync( RED_FIL_STR, 'utf8' ).split( '\n' ).map( ( linCurStr ) => linCurStr.trim() ).filter( ( linCurStr ) => linCurStr && !linCurStr.startsWith( '#' ) ); // What: Rule List Array. Why: Netlify reads the file's rules top to bottom and ignores comments and blank lines. How: This keeps each rule line, trimmed.
+	const rulFieArr = rulFieFun(); // What: Rule Field Array. Why: The check reads the rules in the order Netlify does. How: This reads the built file's rules.
 
 
-	expect( rulLisArr.at( -1 )?.split( /\s+/ ) ).toEqual( [ '/*', '/index.html', '200' ] ); // What: Fallback Rule Assertion. Why: The catch-all has to come last, so the rules above it still match first, and has to rewrite with a 200 rather than redirect, so the address stays and the app's router shows the 404 page. How: This checks the last rule's three fields.
+	expect( rulFieArr.at( -1 ) ).toEqual( [ '/*', '/index.html', '200' ] ); // What: Fallback Rule Assertion. Why: The catch-all has to come last, so the rules above it still match first, and has to rewrite with a 200 rather than redirect, so the address stays and the app's router shows the 404 page. How: This checks the last rule's three fields.
 
 
-	for ( const artFilObj of ART_FIL_ARR ) expect( rulLisArr.slice( 0, -1 ).map( ( rulCurStr ) => rulCurStr.split( /\s+/ ).join( ' ' ) ), artFilObj.ideStr ).toContain( `/articles/${ artFilObj.ideStr } /articles/${ artFilObj.ideStr }.html 200` ); // What: Article Rules Loop. Why: Each article's address has to serve its own page, with its link preview, before the catch-all hands it to the app. How: This checks every article's rewrite is among the rules above the catch-all.
+	for ( const artFilObj of ART_FIL_ARR ) expect( rulFieArr.slice( 0, -1 ), artFilObj.ideStr ).toContainEqual( [ `/articles/${ artFilObj.ideStr }`, `/articles/${ artFilObj.ideStr }.html`, '200' ] ); // What: Article Rules Loop. Why: Each article's address has to serve its own page, with its link preview, before the catch-all hands it to the app. How: This checks every article's rewrite is among the rules above the catch-all.
+
+
+} );
+
+
+
+test( 'built assets are kept for a year, and only they are', () => { // What: Asset Caching Test. Why: A hashed file never changes, so asking about it again only slows a return visit, while a page kept that long would go stale. How: This reads the built headers for an asset and for a page and checks their caching.
+
+
+	expect( heaPatFun( '/assets/index.js' )[ 'cache-control' ] ).toBe( 'public, max-age=31536000, immutable' ); // What: Asset Caching Assertion. Why: An asset's address changes with its contents. How: This checks an asset's path is kept for a year without checking back.
+	expect( heaPatFun( '/articles' )[ 'cache-control' ] ).toBeUndefined();                                      // What: Page Caching Assertion. Why: A page names the current assets, so it has to be checked on each visit. How: This checks a page's path sets no caching of its own.
+
+
+} );
+
+
+
+test( 'every address in the well-known folder answers 404', () => { // What: Well-Known Rule Test. Why: AI tools read a manifest from /.well-known/, and the catch-all's app page there, with a 200, reads to them as a broken one. How: This reads the built dist/_redirects and checks a rule above the catch-all answers the whole folder with a 404.
+
+
+	const rulFieArr = rulFieFun(); // What: Rule Field Array. Why: The check reads the rules in the order Netlify does. How: This reads the built file's rules.
+
+
+	expect( rulFieArr.slice( 0, -1 ) ).toContainEqual( [ '/.well-known/*', '/index.html', '404' ] ); // What: Well-Known Rule Assertion. Why: The rule only matches ahead of the catch-all, and a 404 tells a tool there's no manifest to read. How: This checks one of the rules before the last one covers the folder with a 404.
 
 
 } );

@@ -99,9 +99,9 @@ src/
 │   ├── about/         About page and its .module.css
 │   ├── contact/       Contact page with the question form, and the "?" help tips beside its labels
 │   └── not-found/     The 404 page every unknown path shows, with its .module.css
-├── ui/                What more than one page uses: the article catalog (articles.ts), the topics, the topic tag, the signal rings, the hero flourishes, page titles, and page-links.ts (the pages the bar and footer link to)
+├── ui/                What more than one page uses: the article catalog (articles.ts), the topics, the topic tag, the signal rings, the hero flourishes, article-record.ts (what the catalog holds about each article), page titles, and page-links.ts (the pages the bar and footer link to)
 ├── styles/            styles.css: this site's teal color, larger reading size, and layout values, loaded after the design package's stylesheets
-├── utils/             markdown.ts, the reader that turns an article's Markdown into the page's content
+├── utils/             markdown.ts, the reader that turns an article's Markdown into the page's content, and promise.ts and reload.ts, which help pages load as files of their own
 ├── app.tsx            Root component and the route table
 └── main.tsx           Entry point
 public/                Files served at fixed addresses: the icons, robots.txt, sitemap.xml, Netlify's _headers and _redirects, and the link preview images: the site's own og-image.png and each article's in social/
@@ -109,7 +109,7 @@ scripts/               article-files.ts, which lists the articles for code that 
 research/articles/     The article drafts and their research notes, never published
 tests/
 ├── accessibility/     axe-core scan and scripted checks
-├── interaction/       navigation, phone menu, question form, help tip, topic filter, Ko-fi button, and hover, press, and focus feedback checks
+├── interaction/       navigation, page loading, phone menu, question form, help tip, topic filter, Ko-fi button, and hover, press, and focus feedback checks
 ├── rendering/         screenshot comparisons and their baselines/
 ├── responsive/        layout, card grid, and measure checks across screen widths
 ├── security/          security header, build, dependency, and browser policy checks

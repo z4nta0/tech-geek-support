@@ -115,8 +115,8 @@
 .artTitHea { /* What: Article Title Heading. Why: The title is the page's loudest line, sized for a reading page rather than a hero. How: This sets it in the main text color between the base plus 4 and plus 5 sizes, since a long title at the plus 6 size ran to four lines in the reading column. */
 
 
-	color     : var( --tex-mai-col );                                     /* Text Main Color = #1A1A2E */
-	font-size : clamp( var( --fon-siz-p04 ), 5vw, var( --fon-siz-p05 ) ); /* Font Size Base Plus 4 ~= 33.876px, Font Size Base Plus 5 ~= 44.876px */
+	color     : var( --tex-mai-col );                                                 /* Text Main Color = #1A1A2E */
+	font-size : clamp( min( 8vw, var( --fon-siz-p04 ) ), 5vw, var( --fon-siz-p05 ) ); /* Font Size Base Plus 4 ~= 33.876px, Font Size Base Plus 5 ~= 44.876px */ /* What: Narrow Title Minimum. Why: One long word, such as Cryptography, is wider than a narrow phone at the minimum size and would run off the screen. How: The minimum eases down with the screen below about 423px wide, to 25.6px at 320px. */
 
 
 }

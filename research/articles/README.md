@@ -17,6 +17,7 @@ Help article drafts: the eleven starters, one per topic, researched on 2026-10-1
 | What Is AI, and Should I Use It? | Understanding Tech | `what-is-ai-and-should-i-use-it` | Pew (2026) found only 23% of adults 65+ have used chatbots and they're the most unsure about AI; it's the "what is this?" question of the moment. |
 | Which Qwen AI Model Can My Computer Run? | Understanding Tech | `which-qwen-ai-model-can-my-computer-run` | Added 2026-12-09 at the owner's request, so readers pick a model size before the install article's download. |
 | How to Install Qwen AI on Your Own Computer | Understanding Tech | `how-to-install-qwen-ai-on-your-own-computer` | Added 2026-12-09 at the owner's request: private, free AI at home on Windows, Mac, Linux, and WSL, plus VS Code. |
+| What Is Cryptography, and Why Does It Matter? | Understanding Tech | `what-is-cryptography-and-why-does-it-matter` | Added 2026-12-10 at the owner's request: a plain-words primer while cryptography is in the news. |
 
 ## Method
 
