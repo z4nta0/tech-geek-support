@@ -6,20 +6,22 @@
 import reaPluFun from '@vitejs/plugin-react'; // What: React Plugin Function. Why: Vite needs the React plugin to compile JSX. How: This is called first in the plugins array.
 
 
-import { ART_FIL_ARR  } from './scripts/article-files.ts'; // What: Article File Array. Why: Every article gets its own files in the build, such as its page. How: The article pages plugin writes one per row.
-import { artRecFun    } from './scripts/article-files.ts'; // What: Article Record Function. Why: The site's catalog carries every article's details without its text. How: The summary plugin reads each article's details through it.
-import { artTitFun    } from './src/ui/article-title.ts';  // What: Article Title Function. Why: An article's own page has to carry the title its React page shows. How: artTagFun names each page through it.
-import { defineConfig } from 'vite';                       // What: Define Config. Why: Vite's config helper passes the config through with its types. How: This wraps VIT_CON_OBJ.
-import { mkdir        } from 'node:fs/promises';           // What: Make Directory. Why: The article pages go in their own folder of the build. How: This creates it.
-import { readFile     } from 'node:fs/promises';           // What: Read File. Why: The articles' files are built from files the site already has, such as the built page. How: This reads them.
-import { resolve      } from 'node:path';                  // What: Resolve. Why: The article pages are written into the build folder that holds index.html. How: This joins the build folder with each file name.
-import { TOP_REC_ARR  } from './src/ui/topics.ts';         // What: Topic Record Array. Why: An article's preview tags name its topic. How: artTagFun looks the label up by the article's topic identifier.
-import { writeFile    } from 'node:fs/promises';           // What: Write File. Why: The articles add files to the build and change others. How: This writes them.
+import { ART_FIL_ARR  } from './scripts/article-files.ts';            // What: Article File Array. Why: Every article gets its own files in the build, such as its page. How: The article pages plugin writes one per row.
+import { artRecFun    } from './scripts/article-files.ts';            // What: Article Record Function. Why: The site's catalog carries every article's details without its text. How: The summary plugin reads each article's details through it.
+import { artTitFun    } from './src/ui/article-title.ts';             // What: Article Title Function. Why: An article's own page has to carry the title its React page shows. How: artTagFun names each page through it.
+import { defineConfig } from 'vite';                                  // What: Define Config. Why: Vite's config helper passes the config through with its types. How: This wraps VIT_CON_OBJ.
+import { mkdir        } from 'node:fs/promises';                      // What: Make Directory. Why: The article pages go in their own folder of the build. How: This creates it.
+import { POR_SIZ_STR  } from './src/pages/about/portrait-sources.ts'; // What: Portrait Sizes String. Why: The portrait's preload has to pick the copy the page will. How: porTagFun gives the preload the same sizes as the page's image.
+import { porSouFun    } from './src/pages/about/portrait-sources.ts'; // What: Portrait Sources Function. Why: The portrait's preload has to offer the copies the page does. How: porTagFun lists them through it.
+import { readFile     } from 'node:fs/promises';                      // What: Read File. Why: The articles' files are built from files the site already has, such as the built page. How: This reads them.
+import { resolve      } from 'node:path';                             // What: Resolve. Why: The article pages are written into the build folder that holds index.html. How: This joins the build folder with each file name.
+import { TOP_REC_ARR  } from './src/ui/topics.ts';                    // What: Topic Record Array. Why: An article's preview tags name its topic. How: artTagFun looks the label up by the article's topic identifier.
+import { writeFile    } from 'node:fs/promises';                      // What: Write File. Why: The articles add files to the build and change others. How: This writes them.
 
 
 import type { ArtRecTyp } from './src/ui/article-record.ts'; // What: Article Record Type. Why: An article's page is written from its details. How: This types the article artTagFun reads.
 import type { Plugin    } from 'vite';                       // What: Plugin. Why: The config's own plugins are Vite plugins. How: This types their returns, which types their hooks.
-import type { Rollup    } from 'vite';                       // What: Rollup. Why: The article pages load the files the build split out for them. How: This names the types of the bundle the build hands its plugins.
+import type { Rollup    } from 'vite';                       // What: Rollup. Why: The raw pages load the files the build split out for them. How: This names the types of the bundle the build hands its plugins.
 
 // #endregion Imports
 
@@ -39,7 +41,9 @@ import type { Rollup    } from 'vite';                       // What: Rollup. Wh
  * dev server serves both that way, and the build writes the copies, the
  * rewrite rules that serve them, and the fuller sitemap. Both also serve
  * llms.txt, the site's summary for AI assistants, and give the site's catalog
- * each article's details without its text. The built page preloads its fonts.
+ * each article's details without its text. The built page preloads its fonts,
+ * and the build writes the About page a copy that also loads that page's own
+ * files and its portrait early.
  * The build ships every asset as its own file rather than inlining small ones,
  * which the security policy would refuse, with a source map beside each
  * script, and the dev server's file watcher stays off folders that hold no app
@@ -411,40 +415,41 @@ const minHtmFun = () : Plugin => ({ // What: Minify HTML Function. Why: index.ht
  * modTagFun = Module Tag Function
  *
  * @summary
- * Builds the tags that have an article's raw page fetch what its page needs
- * while the app's own script is still loading: the article page's code, the
- * article's text, the shared code they import, and their stylesheets, all
- * split out by the build. The files the built page already loads, the app's
- * own and what it imports, are left out.
+ * Builds the tags that have a page's raw HTML fetch what the page needs while
+ * the app's own script is still loading: the scripts built from the modules
+ * it's given, such as an article's text, the shared code they import, and
+ * their stylesheets, all split out by the build. The files the built page
+ * already loads, the app's own and what it imports, are left out.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param bunOutObj - Bundle Output Object: The bundle the build wrote.
- * @param artIdeStr - Article Identifier String: The article's address.
+ * @param modEndArr - Module End Array: The end of each module's path, as the
+ *                    build names it.
  *
  * @returns The stylesheet and modulepreload tags, one per line.
  *
  * @example
  * ```ts
- * modTagFun(bunOutObj, 'why-is-my-wi-fi-so-slow')
+ * modTagFun(bunOutObj, [ '/src/pages/about/about.tsx' ])
  * // => "<link rel='stylesheet' ...>\n<link rel='modulepreload' ...>"
  * ```
  *
 */
 
-const modTagFun = ( bunOutObj : Rollup.OutputBundle, artIdeStr : string ) : string => { // What: Module Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the article page's own files. How: This lists them as tags for the page's head.
+const modTagFun = ( bunOutObj : Rollup.OutputBundle, modEndArr : string[] ) : string => { // What: Module Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching a page's own files. How: This lists them as tags for the page's head.
 
 
-	const chuOutArr = Object.values( bunOutObj ).filter( ( bunIteObj ) => bunIteObj.type === 'chunk' ); // What: Chunk Output Array. Why: The scripts name what they import. How: This keeps the bundle's scripts.
-	const entChuObj = chuOutArr.find( ( chuIteObj ) => chuIteObj.isEntry );                             // What: Entry Chunk Object. Why: The built page already loads the app's own script. How: This finds it.
-	const fouFilSet = new Set< string >( [ entChuObj?.fileName ?? '', ...entChuObj?.imports ?? [] ] );  // What: Found File Set. Why: A script the page already loads, or one already listed, isn't listed again. How: This starts with the app's script and its imports.
-	const pagFilArr = chuOutArr.filter( ( chuIteObj ) => [ '/src/pages/article/article.tsx', `/src/articles/${ artIdeStr }/article.md?raw` ].some( ( modEndStr ) => chuIteObj.facadeModuleId?.endsWith( modEndStr ) ) ).map( ( chuIteObj ) => chuIteObj.fileName ); // What: Page File Array. Why: The article page's code and the article's text are the scripts its page loads. How: This finds the script built from each.
+	const chuOutArr = Object.values( bunOutObj ).filter( ( bunIteObj ) => bunIteObj.type === 'chunk' );                                                                                   // What: Chunk Output Array. Why: The scripts name what they import. How: This keeps the bundle's scripts.
+	const entChuObj = chuOutArr.find( ( chuIteObj ) => chuIteObj.isEntry ); // What: Entry Chunk Object. Why: The built page already loads the app's own script. How: This finds it.
+	const fouFilSet = new Set< string >( [ entChuObj?.fileName ?? '', ...entChuObj?.imports ?? [] ] );                                                                                    // What: Found File Set. Why: A script the page already loads, or one already listed, isn't listed again. How: This starts with the app's script and its imports.
+	const pagFilArr = chuOutArr.filter( ( chuIteObj ) => modEndArr.some( ( modEndStr ) => chuIteObj.facadeModuleId?.endsWith( modEndStr ) ) ).map( ( chuIteObj ) => chuIteObj.fileName ); // What: Page File Array. Why: The page's own scripts are the ones built from its modules. How: This finds the script built from each.
 
 	const tagRowArr : string[] = []; // What: Tag Row Array. Why: Each file the page needs gets one tag. How: This gathers them.
 
 
 
-	if ( pagFilArr.length !== 2 ) throw new Error( `Article "${ artIdeStr }" should load two scripts of its own, and the build has ${ pagFilArr.length }.` ); // What: Missing Script Guard. Why: A renamed page or a changed split would quietly drop the preloads. How: This stops the build, naming the article.
+	if ( pagFilArr.length !== modEndArr.length ) throw new Error( `The build should have a script of its own for each of ${ modEndArr.join( ', ' ) }, and has ${ pagFilArr.length }.` ); // What: Missing Script Guard. Why: A renamed page or a changed split would quietly drop the preloads. How: This stops the build, naming the modules.
 
 
 
@@ -479,6 +484,60 @@ const modTagFun = ( bunOutObj : Rollup.OutputBundle, artIdeStr : string ) : stri
 };
 
 // #endregion modTagFun
+
+
+
+// #region porTagFun
+
+/**
+ * porTagFun = Portrait Tag Function
+ *
+ * @summary
+ * Builds the tag that has the About page's raw HTML fetch the portrait while
+ * the app's script is still loading, rather than only once the script has
+ * rendered the page. The portrait is the page's largest paint on a phone. The
+ * tag offers the same copies as the page's image, with the same sizes, so the
+ * browser fetches the copy the page will use.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param bunOutObj - Bundle Output Object: The bundle the build wrote.
+ *
+ * @returns The portrait's preload tag.
+ *
+ * @example
+ * ```ts
+ * porTagFun(bunOutObj) // => "<link rel='preload' as='image' ...>"
+ * ```
+ *
+*/
+
+const porTagFun = ( bunOutObj : Rollup.OutputBundle ) : string => { // What: Portrait Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the portrait. How: This builds its preload from its built copies.
+
+
+	const [ smaUrlStr, medUrlStr, larUrlStr ] = [ 'self-portrait-small.webp', 'self-portrait-medium.webp', 'self-portrait.webp' ].map( ( porFilStr ) => { // What: Small URL String. Why: A copy's built name carries a hash. How: This is the small copy's address. // What: Medium URL String. Why: A copy's built name carries a hash. How: This is the medium copy's address. // What: Large URL String. Why: A copy's built name carries a hash. How: This is the large copy's address.
+
+
+		const assIteObj = Object.values( bunOutObj ).find( ( bunIteObj ) => bunIteObj.type === 'asset' && bunIteObj.originalFileNames.some( ( oriFilStr ) => oriFilStr.endsWith( `/about/${ porFilStr }` ) ) ); // What: Asset Item Object. Why: The bundle remembers the file each asset came from. How: This finds the copy by it.
+
+
+		if ( !assIteObj ) throw new Error( `The build has no copy of the About portrait's ${ porFilStr }.` ); // What: Missing Copy Guard. Why: A renamed copy would quietly drop the preload. How: This stops the build, naming the copy.
+
+
+
+		return `/${ assIteObj.fileName }`; // What: Address Return. Why: The tag names each copy by its address. How: This is the built file's path from the site's root.
+
+
+	} );
+
+
+
+	return `<link rel='preload' as='image' type='image/webp' href='${ larUrlStr }' imagesrcset='${ porSouFun( smaUrlStr, medUrlStr, larUrlStr ) }' imagesizes='${ POR_SIZ_STR }' fetchpriority='high'>`; // What: Tag Return. Why: The browser should choose the same copy the page will. How: This offers the copies and sizes the page's image does, at high priority.
+
+
+};
+
+// #endregion porTagFun
 
 
 
@@ -528,8 +587,10 @@ const sitXmlFun = ( xmlTexStr : string ) : string => xmlTexStr.replace( /\n*<\/u
  * articles/<address>.html, through artTagFun and modTagFun, puts a rewrite
  * rule for each article's address ahead of the site's catch-all in _redirects,
  * so Netlify serves the article's own page while every other path still loads
- * index.html, and adds the articles to the built sitemap. Both ways it also
- * serves llms.txt, from llmTexFun.
+ * index.html, and adds the articles to the built sitemap. It writes the About
+ * page a copy too, about.html, with its own rule, which keeps the home page's
+ * tags and adds modTagFun's and porTagFun's. Both ways it also serves
+ * llms.txt, from llmTexFun.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -558,7 +619,7 @@ const artPagFun = () : Plugin => { // What: Article Pages Function. Why: Link sc
 
 		name : 'article-pages', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
 
-		closeBundle : async () => { // What: Close Bundle Hook. Why: The article pages copy the built page, which exists only once the build is written. How: This writes each article's page, the AI summary, the rewrite rules, and the fuller sitemap after the build.
+		closeBundle : async () => { // What: Close Bundle Hook. Why: The article pages copy the built page, which exists only once the build is written. How: This writes each article's page, the About page's, the AI summary, the rewrite rules, and the fuller sitemap after the build.
 
 
 			const bunCurObj = bunRecObj; // What: Bundle Current Object. Why: The pages are written inside callbacks, where TypeScript can't see the build guard still holds. How: This keeps the record as it is now.
@@ -577,10 +638,11 @@ const artPagFun = () : Plugin => { // What: Article Pages Function. Why: Link sc
 
 			await mkdir( resolve( bunCurObj.outStr, 'articles' ), { recursive : true } ); // What: Articles Folder Creation. Why: The article pages sit under articles/, matching their addresses. How: This creates the folder in the build.
 
-			await Promise.all( ART_FIL_ARR.map( ( artFilObj ) => writeFile( resolve( bunCurObj.outStr, 'articles', `${ artFilObj.ideStr }.html` ), artTagFun( indHtmStr, artFilObj ).replace( '</head>', `${ modTagFun( bunCurObj.bunOutObj, artFilObj.ideStr ) }\n</head>` ) ) ) ); // What: Article Pages Write. Why: Each article needs its own page, which fetches its page's files early. How: This writes one tagged copy of the built page per article, with the tags for its own files at the end of its head.
+			await Promise.all( ART_FIL_ARR.map( ( artFilObj ) => writeFile( resolve( bunCurObj.outStr, 'articles', `${ artFilObj.ideStr }.html` ), artTagFun( indHtmStr, artFilObj ).replace( '</head>', `${ modTagFun( bunCurObj.bunOutObj, [ '/src/pages/article/article.tsx', `/src/articles/${ artFilObj.ideStr }/article.md?raw` ] ) }\n</head>` ) ) ) ); // What: Article Pages Write. Why: Each article needs its own page, which fetches its page's files early. How: This writes one tagged copy of the built page per article, with the tags for its own files at the end of its head.
 
+			await writeFile( resolve( bunCurObj.outStr, 'about.html' ), indHtmStr.replace( '</head>', `${ porTagFun( bunCurObj.bunOutObj ) }\n${ modTagFun( bunCurObj.bunOutObj, [ '/src/pages/about/about.tsx' ] ) }\n</head>` ) ); // What: About Page Write. Why: The About page's portrait and files would otherwise wait for the app's script. How: This writes a copy of the built page that fetches them early.
 			await writeFile( resolve( bunCurObj.outStr, 'llms.txt' ), llmTexFun() );        // What: AI Summary Write. Why: AI assistants look for llms.txt at the site's root. How: This writes the site's summary into the build.
-			await writeFile( redPatStr, `# What: Article Page Rules. Why: Each article's address serves its own page, which carries its link preview. How: These rewrite each article's address to its page, ahead of the catch-all.\n${ artRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The article rules must come before the catch-all, which would otherwise answer every article's address. How: This writes them ahead of the existing rules.
+			await writeFile( redPatStr, `# What: Article Page Rules. Why: Each article's address serves its own page, which carries its link preview. How: These rewrite each article's address to its page, ahead of the catch-all.\n${ artRulStr }\n\n\n\n# What: About Page Rule. Why: The About page has a copy of its own, which fetches its files and portrait early. How: This rewrites its address to that copy, ahead of the catch-all.\n/about    /about.html    200\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The pages' rules must come before the catch-all, which would otherwise answer their addresses. How: This writes them ahead of the existing rules.
 			await writeFile( sitPatStr, sitXmlFun( await readFile( sitPatStr, 'utf8' ) ) ); // What: Sitemap Write. Why: Crawlers should find every article. How: This rewrites the built sitemap with the articles added.
 
 

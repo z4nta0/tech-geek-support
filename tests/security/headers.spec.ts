@@ -136,13 +136,14 @@ test( 'the other hardening headers are set', () => { // What: Hardening Headers 
 
 
 
-test( 'every unknown path falls back to the app, which shows the 404 page', () => { // What: Fallback Rule Test. Why: Netlify answers a path with no file of its own with its own error page unless a rule hands it to the app, while the dev and preview servers fall back on their own, so the page suites can't tell. How: This reads the built dist/_redirects, checks its last rule rewrites every path to index.html with a 200, and checks every article's rule sits ahead of it.
+test( 'every unknown path falls back to the app, which shows the 404 page', () => { // What: Fallback Rule Test. Why: Netlify answers a path with no file of its own with its own error page unless a rule hands it to the app, while the dev and preview servers fall back on their own, so the page suites can't tell. How: This reads the built dist/_redirects, checks its last rule rewrites every path to index.html with a 200, and checks the About page's rule and every article's sit ahead of it.
 
 
 	const rulFieArr = rulFieFun(); // What: Rule Field Array. Why: The check reads the rules in the order Netlify does. How: This reads the built file's rules.
 
 
-	expect( rulFieArr.at( -1 ) ).toEqual( [ '/*', '/index.html', '200' ] ); // What: Fallback Rule Assertion. Why: The catch-all has to come last, so the rules above it still match first, and has to rewrite with a 200 rather than redirect, so the address stays and the app's router shows the 404 page. How: This checks the last rule's three fields.
+	expect( rulFieArr.at( -1 ) ).toEqual( [ '/*', '/index.html', '200' ] );                  // What: Fallback Rule Assertion. Why: The catch-all has to come last, so the rules above it still match first, and has to rewrite with a 200 rather than redirect, so the address stays and the app's router shows the 404 page. How: This checks the last rule's three fields.
+	expect( rulFieArr.slice( 0, -1 ) ).toContainEqual( [ '/about', '/about.html', '200' ] ); // What: About Rule Assertion. Why: The About page's address has to serve its own copy, which loads its files early, before the catch-all answers it. How: This checks its rewrite is among the rules above the catch-all.
 
 
 	for ( const artFilObj of ART_FIL_ARR ) expect( rulFieArr.slice( 0, -1 ), artFilObj.ideStr ).toContainEqual( [ `/articles/${ artFilObj.ideStr }`, `/articles/${ artFilObj.ideStr }.html`, '200' ] ); // What: Article Rules Loop. Why: Each article's address has to serve its own page, with its link preview, before the catch-all hands it to the app. How: This checks every article's rewrite is among the rules above the catch-all.
