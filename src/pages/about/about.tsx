@@ -3,12 +3,16 @@
 
 // #region Imports
 
-import cssModObj from './about.module.css';   // What: CSS Module Object. Why: The About page's sections are styled in its own module. How: This maps each class name in about.module.css to its hashed module class.
-import selPorUrl from './self-portrait.webp'; // What: Self Portrait URL. Why: The hero shows z4nta0's portrait, so a visitor sees who answers. How: Vite resolves this to the image's fingerprinted URL.
+import cssModObj from './about.module.css';          // What: CSS Module Object. Why: The About page's sections are styled in its own module. How: This maps each class name in about.module.css to its hashed module class.
+import porMedUrl from './self-portrait-medium.webp'; // What: Portrait Medium URL. Why: A dense phone needs fewer pixels than a dense wide screen. How: Vite resolves this to the 531px copy's fingerprinted URL.
+import porSmaUrl from './self-portrait-small.webp';  // What: Portrait Small URL. Why: A less dense screen needs the fewest pixels. How: Vite resolves this to the 315px copy's fingerprinted URL.
+import selPorUrl from './self-portrait.webp';        // What: Self Portrait URL. Why: The hero shows z4nta0's portrait, so a visitor sees who answers. How: Vite resolves this to the largest copy's fingerprinted URL.
 
 
 import { HerFloCom    } from '../../ui/hero-flourish.tsx';             // What: Hero Flourish Component. Why: The stacked hero fills the room beside its portrait. How: The hero sets a drawing on each side of it from 441px to 768px.
 import { Link         } from 'react-router';                           // What: Link. Why: The closing panel moves to the question form without a full page load. How: This renders it as a router link.
+import { POR_SIZ_STR  } from './portrait-sources.ts';                  // What: Portrait Sizes String. Why: The browser picks a copy by how wide the portrait shows. How: The portrait's image passes it as its sizes.
+import { porSouFun    } from './portrait-sources.ts';                  // What: Portrait Sources Function. Why: The portrait comes in three copies. How: The portrait's image lists them through it.
 import { usePagDesFun } from 'techgeek-design/ui/page-description.ts'; // What: Use Page Description Function. Why: The page's search description differs from the home page's. How: The page calls it to swap the one description tag's text while it shows.
 
 
@@ -220,9 +224,12 @@ function AboPagCom () : JSX.Element {
 								<img
 									className={ cssModObj.porPhoIma }
 
-									height='1251' // What: Intrinsic Height. Why: The browser reserves the portrait's shape before it loads, so nothing moves. How: This is the encoded portrait's height in pixels.
+									fetchPriority='high' // What: Portrait Fetch Priority. Why: The portrait is the page's largest paint on a phone. How: This asks the browser to fetch it ahead of other images.
+									height='1251' // What: Intrinsic Height. Why: The browser reserves the portrait's shape before it loads, so nothing moves. How: This is the largest copy's height in pixels.
+									sizes={ POR_SIZ_STR }
 									src={ selPorUrl }
-									width='945' // What: Intrinsic Width. Why: The browser reserves the portrait's shape before it loads, so nothing moves. How: This is the encoded portrait's width in pixels.
+									srcSet={ porSouFun( porSmaUrl, porMedUrl, selPorUrl ) } // What: Portrait Sources. Why: A phone shouldn't download the copy a dense wide screen needs. How: This offers the three copies by width, so the browser picks one that suits the screen.
+									width='945' // What: Intrinsic Width. Why: The browser reserves the portrait's shape before it loads, so nothing moves. How: This is the largest copy's width in pixels.
 
 									alt='The Tech Geek, who answers the questions on TechGeek.support'
 								/>{ /* What: Portrait Photo Image Element. Why: A face makes the help personal. How: This shows z4nta0's portrait. */ }

@@ -509,7 +509,8 @@ for ( const artFilObj of [ null, ...ART_FIL_ARR ] ) { // What: Raw Preview Loop.
 	test( `${ pagPatStr } raw page carries its link preview`, async ( { request : reqCotObj } ) => { // What: Raw Preview Test. Why: Link scrapers never run the site's script, so the raw page alone decides the card a shared link shows. How: This fetches the page without a browser and checks every preview tag.
 
 
-		const socTagObj = socTagFun( await ( await reqCotObj.get( `${ PRE_URL_STR }${ pagPatStr }` ) ).text() );           // What: Social Tag Object. Why: The tags are read the way a scraper reads what ships. How: This reads the tags of the built page, fetched without a browser.
+		const rawHtmStr = await ( await reqCotObj.get( `${ PRE_URL_STR }${ pagPatStr }` ) ).text();                        // What: Raw HTML String. Why: The tags are read the way a scraper reads what ships. How: This fetches the built page without a browser.
+		const socTagObj = socTagFun( rawHtmStr );                                                                          // What: Social Tag Object. Why: Each tag is checked by its name. How: This reads the page's tags.
 		const expUrlStr = artFilObj ? `${ LIV_URL_STR }articles/${ artFilObj.ideStr }` : LIV_URL_STR;                      // What: Expected URL String. Why: The preview has to point at the page's own address. How: This is the article's absolute address, or the root.
 		const expImaStr = artFilObj ? `${ LIV_URL_STR }social/${ artFilObj.ideStr }.png` : `${ LIV_URL_STR }og-image.png`; // What: Expected Image String. Why: Each page shows its own image. How: This is the article's PNG, or the site's card.
 		const expTitStr = artFilObj ? artTitFun( artFilObj.titStr ) : PAG_HEA_ARR[ 0 ].titStr;                             // What: Expected Title String. Why: The preview's title matches the page's own. How: This is the article's page title, or Home's.
@@ -521,6 +522,7 @@ for ( const artFilObj of [ null, ...ART_FIL_ARR ] ) { // What: Raw Preview Loop.
 		expect( [ socTagObj[ 'og:title' ], socTagObj[ 'twitter:title' ], socTagObj[ 'description' ], socTagObj[ 'og:description' ], socTagObj[ 'twitter:description' ] ] ).toEqual( [ expTitStr, expTitStr, expDesStr, expDesStr, expDesStr ] ); // What: Text Assertion. Why: The preview names and describes the page as the page itself does. How: This checks the titles and descriptions.
 		expect( [ socTagObj[ 'og:image:type' ], socTagObj[ 'og:image:width' ], socTagObj[ 'og:image:height' ], socTagObj[ 'og:type' ], socTagObj[ 'twitter:card' ] ] ).toEqual( [ 'image/png', '1200', '630', artFilObj ? 'article' : 'website', 'summary_large_image' ] ); // What: Image And Type Assertion. Why: Apps lay out a large preview from the image's stated type and size, and shape an article's preview as an article. How: This checks them, the page's type, and the card type.
 		expect( socTagObj[ 'article:published_time' ] ).toBe( artFilObj?.pubStr );                                                                 // What: Published Time Assertion. Why: An article's preview can show when it was written, while Home has no date. How: This checks the article's date, or that Home carries none.
+		expect( rawHtmStr.match( /<meta\b[^>]*\bcontent="[^"]*'[^"]*"/g ) ?? [] ).toEqual( [] );                                                   // What: Bare Apostrophe Assertion. Why: A link preview checker read a description only up to its first bare apostrophe. How: This lists any tag whose double-quoted text holds one.
 
 
 	} );

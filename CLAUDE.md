@@ -142,7 +142,9 @@ Decided by the user 2026-10-16, mixing the three directions offered:
   quality, the lowest that looked the same as the original at 3x zoom (decided
   by the user 2026-11-15: dev's 0.85, and anything up to 0.92, visibly
   smoothed the photo's grain). A fresh checkout copies the original from dev
-  first.
+  first. Since 2026-12-10 it also writes two smaller copies, 531 by 703px for
+  dense phones (three times the 177px the portrait shows at 768px and below)
+  and 315 by 417px for less dense screens, at the same quality.
 - **Topic tiles**: "Fix-it Kit": soft ivory tiles with a dashed, stitched
   border inset from the edge and a hint line under each topic, carrying
   "Friendly Conversation"'s small speech-bubble icon. At 640px and below the
@@ -239,6 +241,11 @@ Decided by the user 2026-10-16; the workflow is still being refined.
   the article, so a broken article can't ship. Since 2026-12-10 the catalog in
   `ui/articles.ts` gets its details from the same reader, through the
   `?summary` plugin in `vite.config.ts`, so it runs no checks of its own.
+- **Apostrophes in the raw tags** (2026-12-10): a link preview checker read the
+  cryptography article's description as 63 characters, stopping at the
+  apostrophe in "Here's", though the tag was complete. The build now writes an
+  apostrophe in an article's tags as `&#39;`, and that summary was reworded
+  without one.
 - **Page title**: the article's title plus " | TechGeek.support" when both fit
   within 60 characters, or the title alone otherwise (`ui/article-title.ts`).
 - **Preview image**: `public/social/<slug>.png`, the article's topic and title
@@ -441,6 +448,14 @@ Following pomme-deterre-eats' fixes:
   for a year, the build and the dev server write `llms.txt` from the pages and
   articles, every `/.well-known/` address answers 404, and scripts ship with
   source maps, since the repository is public.
+- **About's portrait** (2026-12-10, from its phone report, the only page with
+  findings after the first round): the test phone downloaded the 129 KB copy
+  and now gets a 21 KB one. `pages/about/portrait-sources.ts` holds the copies'
+  widths and the `sizes`, read by the page's image and by the preload, since
+  any difference between the two downloads a second copy. The build writes
+  About a raw page of its own, `about.html`, which keeps Home's tags and loads
+  the portrait and the page's files early; `tests/interaction/portrait.spec.ts`
+  checks each kind of screen downloads one copy, the right one.
 - **Left as is**: the stylesheet still blocks the first paint, since the
   security policy rules out inlining it. React and the router make up most of
   Home's script, so PageSpeed may still list some of it as unused.
