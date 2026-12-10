@@ -73,8 +73,8 @@ const LIV_URL_STR = 'https://techgeek.support/'; // What: Live URL String. Why: 
 
 // #region Helpers
 
-const dolEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /\$/g, '$$$$' );                                                                           // What: Dollar Escape Function. Why: A replacement string reads $&, $', $`, and $1 as patterns, so an article's title or summary holding one would come out changed. How: This doubles every $, which a replacement string writes as one $.
-const htmEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&/g, '&amp;' ).replace( /"/g, '&quot;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ); // What: HTML Escape Function. Why: An article's text goes into double-quoted attributes, and some holds apostrophes and could hold quotes. How: This escapes the characters that would break out of the attribute.
+const dolEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /\$/g, '$$$$' );                                                                                                    // What: Dollar Escape Function. Why: A replacement string reads $&, $', $`, and $1 as patterns, so an article's title or summary holding one would come out changed. How: This doubles every $, which a replacement string writes as one $.
+const htmEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&/g, '&amp;' ).replace( /"/g, '&quot;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ).replace( /'/g, '&#39;' ); // What: HTML Escape Function. Why: An article's text goes into double-quoted attributes and could hold quotes, and a link preview checker read a description only up to its first apostrophe. How: This escapes the characters that could end the attribute, the apostrophe included.
 
 
 

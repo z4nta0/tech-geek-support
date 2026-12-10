@@ -241,6 +241,11 @@ Decided by the user 2026-10-16; the workflow is still being refined.
   the article, so a broken article can't ship. Since 2026-12-10 the catalog in
   `ui/articles.ts` gets its details from the same reader, through the
   `?summary` plugin in `vite.config.ts`, so it runs no checks of its own.
+- **Apostrophes in the raw tags** (2026-12-10): a link preview checker read the
+  cryptography article's description as 63 characters, stopping at the
+  apostrophe in "Here's", though the tag was complete. The build now writes an
+  apostrophe in an article's tags as `&#39;`, and that summary was reworded
+  without one.
 - **Page title**: the article's title plus " | TechGeek.support" when both fit
   within 60 characters, or the title alone otherwise (`ui/article-title.ts`).
 - **Preview image**: `public/social/<slug>.png`, the article's topic and title
