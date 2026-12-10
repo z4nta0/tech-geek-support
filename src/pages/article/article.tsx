@@ -7,18 +7,22 @@ import cssModObj from './article.module.css'; // What: CSS Module Object. Why: T
 
 
 import { ART_REC_ARR  } from '../../ui/articles.ts';                   // What: Article Record Array. Why: The page shows one article from the catalog. How: The page finds it by its address.
+import { artTexFun    } from '../../ui/articles.ts';                   // What: Article Text Function. Why: An article's text loads as a file of its own. How: The view reads its article's text through it.
 import { artTitFun    } from '../../ui/article-title.ts';              // What: Article Title Function. Why: The article's page title has to match the one its own HTML page and link preview carry. How: The view names the page through it.
 import { Link         } from 'react-router';                           // What: Link. Why: Links within the site move to another page without a full page load. How: This renders them.
 import { NotFouCom    } from '../not-found/not-found.tsx';             // What: Not Found Component. Why: An address naming no article should land on the 404 page. How: The page renders it when no article matches.
+import { parMarFun    } from '../../utils/markdown.ts';                // What: Parse Markdown Function. Why: An article's text is Markdown. How: The view reads it into the blocks it renders.
 import { TopTagCom    } from '../../ui/topic-tag.tsx';                 // What: Topic Tag Component. Why: The article shows its topic above its title. How: The header renders it.
+import { use          } from 'react';                                  // What: Use. Why: The view waits for its article's text the first time. How: This reads the text from its loading promise.
+import { useMemo      } from 'react';                                  // What: Use Memo. Why: An article's text is read into blocks once, not on every render. How: This keeps the blocks while the text stays the same.
 import { usePagDesFun } from 'techgeek-design/ui/page-description.ts'; // What: Use Page Description Function. Why: Each article's search description is its own summary. How: The view calls it to swap the one description tag's text while it shows.
 import { useParams    } from 'react-router';                           // What: Use Params. Why: The article's address names it. How: The page reads the slug parameter.
 
 
-import type { ArtRecTyp } from '../../ui/articles.ts';    // What: Article Record Type. Why: The view takes one article. How: This types its prop.
-import type { InlTokTyp } from '../../utils/markdown.ts'; // What: Inline Token Type. Why: The body renders each line's pieces. How: This types them.
-import type { JSX       } from 'react';                   // What: JSX. Why: The components declare the elements they return. How: This types their returns as JSX elements.
-import type { ReactNode } from 'react';                   // What: React Node. Why: A line's pieces render as a mix of text and elements. How: This types them.
+import type { ArtRecTyp } from '../../ui/article-record.ts'; // What: Article Record Type. Why: The view takes one article. How: This types its prop.
+import type { InlTokTyp } from '../../utils/markdown.ts';    // What: Inline Token Type. Why: The body renders each line's pieces. How: This types them.
+import type { JSX       } from 'react';                      // What: JSX. Why: The components declare the elements they return. How: This types their returns as JSX elements.
+import type { ReactNode } from 'react';                      // What: React Node. Why: A line's pieces render as a mix of text and elements. How: This types them.
 
 // #endregion Imports
 
@@ -32,10 +36,11 @@ import type { ReactNode } from 'react';                   // What: React Node. W
  * list, the topic, the title, and the reading time and dates, then the body
  * rendered from the article's Markdown blocks as the page's own elements,
  * then a calm panel inviting a question for anyone still stuck, and links to
- * other articles on the same topic. An address naming no article shows the
- * 404 page.
+ * other articles on the same topic. The article's text loads as a file of its
+ * own. An address naming no article shows the 404 page.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Components
  *  - Exports
@@ -43,6 +48,14 @@ import type { ReactNode } from 'react';                   // What: React Node. W
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const MED_URL_OBJ = import.meta.glob< string >( '../../articles/*/*.{mp4,webp}', { eager : true, import : 'default' } ); // What: Media URL Object. Why: An article's photos and videos are fingerprinted like every other asset. How: Vite finds each file beside an article and gives its built address, keyed by its path.
+
+// #endregion Constants
 
 
 
@@ -197,7 +210,8 @@ type AvcProTyp = { artRecObj : ArtRecTyp }; // What: Article-View-Component Prop
  * ArtVieCom = Article View Component
  *
  * @summary
- * Renders one found article with its own title, description, and canonical
+ * Reads one found article's text, waiting the first time until it has loaded,
+ * and renders the article with its own title, description, and canonical
  * address: the header, the body blocks as headings, paragraphs, numbered
  * steps, bullet lists, tips, photos, and videos, then the closing panel and
  * up to three other articles on the same topic. It's split from ArtPagCom so
@@ -224,6 +238,9 @@ function ArtVieCom ( { artRecObj } : AvcProTyp ) : JSX.Element {
 
 
 
+	const artTexStr = use( artTexFun( artRecObj.ideStr ) ); // What: Article Text String. Why: The body is written in the article's own file. How: This reads the text, waiting for it the first time, which keeps the previous page on screen meanwhile.
+
+	const bloRecArr = useMemo( () => parMarFun( artTexStr ).bloRecArr, [ artTexStr ] );                                                                    // What: Block Record Array. Why: The body renders block by block. How: This reads the text into its blocks, again only when the text changes.
 	const relArtArr = ART_REC_ARR.filter( ( artCurObj ) => artCurObj.topStr === artRecObj.topStr && artCurObj.ideStr !== artRecObj.ideStr ).slice( 0, 3 ); // What: Related Article Array. Why: A reader may want more help on the same topic. How: This picks up to three other articles with the same topic, newest first.
 
 
@@ -276,7 +293,7 @@ function ArtVieCom ( { artRecObj } : AvcProTyp ) : JSX.Element {
 					<div className={ cssModObj.bodTexDiv }>{ /* What: Body Text Div Element. Why: The article's body is long-form prose, styled as a whole. How: This holds every block, which the module styles by their tags, except the tip and the media figure, which carry classes of their own. */ }
 
 
-						{ artRecObj.bloArr.map( ( bloRecObj, bloIndNum ) => { // What: Block Map Call. Why: Each block renders as its own element. How: This picks the element by the block's kind, keyed by its place in the body.
+						{ bloRecArr.map( ( bloRecObj, bloIndNum ) => { // What: Block Map Call. Why: Each block renders as its own element. How: This picks the element by the block's kind, keyed by its place in the body.
 
 
 							if ( bloRecObj.kinStr === 'heading' && bloRecObj.levNum === 2 ) return <h2 key={ bloIndNum }>{ renInlFun( bloRecObj.inlArr ) }</h2>; // What: Section Heading Return. Why: ## starts a section. How: This renders an h2.
@@ -365,7 +382,7 @@ function ArtVieCom ( { artRecObj } : AvcProTyp ) : JSX.Element {
 										<video
 											controls
 											preload='metadata'
-											src={ artRecObj.medObj[ bloRecObj.souStr ] }
+											src={ MED_URL_OBJ[ `../../articles/${ artRecObj.ideStr }/${ bloRecObj.souStr }` ] }
 
 											aria-label={ bloRecObj.altStr }
 										/> // What: Media Video Element. Why: A short video shows steps a photo can't. How: This plays the file with the browser's controls, asking the browser to load only its details until played, named by its alt text.
@@ -376,7 +393,7 @@ function ArtVieCom ( { artRecObj } : AvcProTyp ) : JSX.Element {
 
 										<img
 											loading='lazy'
-											src={ artRecObj.medObj[ bloRecObj.souStr ] }
+											src={ MED_URL_OBJ[ `../../articles/${ artRecObj.ideStr }/${ bloRecObj.souStr }` ] }
 
 											alt={ bloRecObj.altStr }
 										/> // What: Media Image Element. Why: A photo shows what to look for on screen. How: This shows the file lazily, with its alt text.

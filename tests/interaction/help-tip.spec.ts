@@ -4,6 +4,7 @@
 // #region Imports
 
 import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the tip opens and closes as it should. How: This asserts on what the tip's button reports.
+import { opePagFun   } from '../support/states.ts';  // What: Open Page Function. Why: A page renders once its own code has loaded, which can be after the load event. How: This opens a page and waits until it has rendered.
 import { test        } from '@playwright/test';      // What: Test. Why: Each tip's closing is its own test. How: This declares them.
 import { TIP_REC_ARR } from '../support/contact.ts'; // What: Tip Record Array. Why: The tests cover the same tips the Contact states open. How: This lists each tip and its button's name.
 
@@ -89,7 +90,7 @@ for ( const tipRecObj of TIP_REC_ARR ) { // What: Tip Loop. Why: Each tip's bubb
 	test( `the ${ tipRecObj.ideStr.replace( '-', ' ' ) } closes when focus moves on, on Escape, and on a press elsewhere`, async ( { page : curPagObj } ) => { // What: Tip Close Test. Why: A pinned bubble that stays open could cover the next field a keyboard user reaches. How: This pins the tip open before each of the three closings and checks the button reports it closed after each.
 
 
-		await curPagObj.goto( '/contact' ); // What: Contact Open Call. Why: The tips sit in the Contact form. How: This loads the Contact page.
+		await opePagFun( curPagObj, '/contact' ); // What: Contact Open Call. Why: The tips sit in the Contact form. How: This loads the Contact page.
 
 
 		const tipButLoc = curPagObj.getByRole( 'button', { name : tipRecObj.butStr } ); // What: Tip Button Locator. Why: The tip's button opens the bubble and reports whether it's open. How: This finds the button by its announced name.

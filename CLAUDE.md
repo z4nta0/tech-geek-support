@@ -236,8 +236,9 @@ Decided by the user 2026-10-16; the workflow is still being refined.
   `scripts/article-files.ts`, which the build and the dev server read, throws
   for a missing front matter field, a topic `ui/topics.ts` doesn't list, or a
   photo or video the body names that isn't in the article's folder, naming
-  the article, so a broken article can't ship. The catalog in
-  `ui/articles.ts` runs the same checks as the page loads, as a backstop.
+  the article, so a broken article can't ship. Since 2026-12-10 the catalog in
+  `ui/articles.ts` gets its details from the same reader, through the
+  `?summary` plugin in `vite.config.ts`, so it runs no checks of its own.
 - **Page title**: the article's title plus " | TechGeek.support" when both fit
   within 60 characters, or the title alone otherwise (`ui/article-title.ts`).
 - **Preview image**: `public/social/<slug>.png`, the article's topic and title
@@ -415,6 +416,34 @@ suites live in `tests/`, one project per suite and engine in
 - **Rendering** baselines live in `tests/rendering/baselines`, captured on
   this Linux machine; refresh them with `npm run test:rendering --
   --update-snapshots` when a page is meant to look different.
+
+## Page speed
+Started by the user 2026-12-10, from PageSpeed's phone report on Home, which
+already scored 100 in its four main categories and 2 of 4 in Agentic Browsing.
+Following pomme-deterre-eats' fixes:
+- **The script is split by page**: every page but Home loads its code as a file
+  of its own (`PAG_LOD_OBJ` in `app.tsx`), and each article's text is a file
+  of its own (`artTexFun` in `ui/articles.ts`), while every article's details
+  come with the app. `main.tsx` waits for the first page's code before
+  rendering. Home's script went from 121 KB to 92 KB compressed and its
+  stylesheet from 11 KB to 7 KB. Each article's raw page loads its own files
+  early (`modTagFun`).
+- **No top-level await in `main.tsx`**: the wait is a promise chain, since an
+  await there made the build move what the pages share into files of their
+  own, giving Home three stylesheets and six scripts in place of one of each
+  (measured 2026-12-10).
+- **A missing file reloads the site once** (`utils/reload.ts`), checked by
+  `tests/interaction/page-load.spec.ts`.
+- **Tests open a split page through `opePagFun`** (`tests/support/states.ts`),
+  since a page can render after the load event: a test that scrolled right
+  after `goto` failed in WebKit in 6 of 15 runs.
+- **Also**: the fonts are preloaded, `_headers` lets browsers keep `/assets/`
+  for a year, the build and the dev server write `llms.txt` from the pages and
+  articles, every `/.well-known/` address answers 404, and scripts ship with
+  source maps, since the repository is public.
+- **Left as is**: the stylesheet still blocks the first paint, since the
+  security policy rules out inlining it. React and the router make up most of
+  Home's script, so PageSpeed may still list some of it as unused.
 
 ## Hosting and DNS
 Set up with the user 2026-10-17, following TechGeek.dev's steps (see its
