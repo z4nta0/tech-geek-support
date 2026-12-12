@@ -225,6 +225,11 @@ Decided by the user 2026-10-16; the workflow is still being refined.
   the shared rule's 125 keeps it whole on a phone's link card, and link
   preview checkers flag anything under 120 (decided by the user
   2026-10-17, after a preview checker flagged four articles as short).
+- **"Okay", never "OK"** (decided by the user 2026-12-12): an article spells
+  the word out as "okay" in its prose ("what needs your okay first"),
+  setting it in quotes only where it's quoted as a word. A button or message
+  whose own label reads "OK" is named as the screen shows it, in bold like
+  any other button.
 - **Its own page** (built 2026-10-16): link scrapers never run the site's
   script, so the build (`artPagFun` in `vite.config.ts`) writes a copy of the
   page per article, `articles/<slug>.html`, carrying its title, description,
