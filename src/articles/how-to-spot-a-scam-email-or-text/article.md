@@ -53,6 +53,7 @@ So a message that knows your name and address isn't proof that it's real. It may
 - **It asks for unusual payment.** Gift cards, wire transfers, cryptocurrency, or payment apps like Zelle or Venmo to "fix" a problem. Real companies and government agencies don't ask for these.
 - **It wants control of your device.** A request to install an app or let someone "connect" to your computer or phone to help.
 - **It's unexpected.** A delivery problem when you didn't order anything, a toll when you haven't driven on a toll road, or an invoice for something you never bought.
+- **It has an attachment you weren't expecting.** An invoice, a shipping label, a voicemail, or a "shared document" can hide a fake sign-in page or something harmful. See [How to Check If an Email Attachment Is Safe](/articles/how-to-check-if-an-email-attachment-is-safe) before you open it.
 
 The same tricks show up everywhere: email, texts, phone calls, voicemails, social media messages, and even letters. A phone call can now use an AI copy of a real person's voice too, so a familiar voice asking for money in a hurry deserves the same caution.
 
