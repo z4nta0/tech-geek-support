@@ -43,7 +43,7 @@ That means:
 - **If it's wrong**, the AI may repeat the wrong hours or phone number with total confidence.
 - **If it's complete and accurate**, with your services, hours, photos, and plenty of recent reviews, the AI has the details it needs to recommend you for the right questions.
 
-Other AI assistants pull from other sources, such as their own maps, other review sites, and your website. That's why your website and your other listings still matter, but your Google Business Profile is the single most important place to start.
+Other AI assistants pull from other sources, such as their own maps, other review sites, and your website. That's why your website and your other listings still matter, but your Google Business Profile is the single most important place to start. For more on the website side, see [Does Your Small Business Still Need a Website?](/articles/does-your-small-business-still-need-a-website)
 
 > **Tip:** Apple Maps and Bing have their own free business listings too: **Apple Business Connect** and **Bing Places for Business**. Once your Google profile is set up, claiming those is quick, and Bing Places can even copy your details from your Google profile.
 
