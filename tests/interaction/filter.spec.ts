@@ -164,7 +164,7 @@ for ( const redMotBoo of [ false, true ] ) { // What: Motion Loop. Why: The list
 		expect( ( await parStaFun( curPagObj ) ).slice( 0, 2 ).map( ( parStaObj ) => parStaObj.aniStr.includes( 'resultSwapFadeUp' ) ) ).toEqual( [ false, false ] ); // What: No Load Fade Assertion. Why: The page's own entrance already plays, so the list shouldn't fade again before a choice. How: This checks neither the count nor the list carries the results' fade.
 
 
-		for ( const [ topLabStr, couTexStr ] of [ [ 'Scams & Safety', 'Showing 3 articles about Scams & Safety' ], [ 'Mac', 'Showing 1 article about Mac' ] ] ) { // What: Choice Loop. Why: The fade has to replay on every choice, not just the first. How: This presses the "Scams & Safety" topic, then the "Mac" topic, checking the parts after each.
+		for ( const [ topLabStr, couTexStr ] of [ [ 'Scams & Safety', 'Showing 4 articles about Scams & Safety' ], [ 'Mac', 'Showing 1 article about Mac' ] ] ) { // What: Choice Loop. Why: The fade has to replay on every choice, not just the first. How: This presses the "Scams & Safety" topic, then the "Mac" topic, checking the parts after each.
 
 
 			await parMarFun( curPagObj ); // What: Part Mark Call. Why: Each choice should remount the parts it changes and keep the region. How: This marks the count, the list, and the region before the press.
@@ -213,7 +213,7 @@ test( 'a topic choice keeps the page in place and the topic in the address, whic
 	await curPagObj.getByRole( 'button', { name : 'Scams & Safety' } ).dispatchEvent( 'click' ); // What: Topic Click Call. Why: The press is the change under test, and a pointer click would first scroll a button the bar covers into view, moving the page itself. How: This sends the click straight to the "Scams & Safety" topic.
 
 	await expect( curPagObj ).toHaveURL( '/articles?topic=scams-safety' );                                               // What: Topic Address Assertion. Why: The choice should stay shareable. How: This checks the address names the topic.
-	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 3 articles about Scams & Safety' ); // What: Narrowed Count Assertion. Why: The list should follow the press. How: This checks the count names the topic.
+	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 4 articles about Scams & Safety' ); // What: Narrowed Count Assertion. Why: The list should follow the press. How: This checks the count names the topic.
 
 	expect( Math.abs( await curPagObj.evaluate( () => scrollY ) - befTopNum ) ).toBeLessThanOrEqual( 1 ); // What: Kept Place Assertion. Why: A press shouldn't jump the page to its top. How: This checks the scroll position moved no more than a pixel.
 
@@ -251,7 +251,7 @@ test( 'a topic choice survives a trip to an article and back, and a router link 
 
 	await curPagObj.getByRole( 'button', { name : 'Scams & Safety' } ).dispatchEvent( 'click' ); // What: Topic Click Call. Why: The trip starts from a chosen topic. How: This sends the click straight to the "Scams & Safety" topic, so the page doesn't scroll first.
 
-	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 3 articles about Scams & Safety' ); // What: Narrowed Count Assertion. Why: The list has to follow the press before the trip. How: This checks the count names the topic.
+	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 4 articles about Scams & Safety' ); // What: Narrowed Count Assertion. Why: The list has to follow the press before the trip. How: This checks the count names the topic.
 
 	await curPagObj.evaluate( () => new Promise( ( resFun ) => requestAnimationFrame( () => requestAnimationFrame( resFun ) ) ) ); // What: Two Frame Wait. Why: The position has to be recorded before the page is left. How: This waits two animation frames.
 
@@ -266,7 +266,7 @@ test( 'a topic choice survives a trip to an article and back, and a router link 
 	await curPagObj.goBack(); // What: Back Call. Why: The visitor returns to the list. How: This goes back one entry.
 
 	await expect( curPagObj ).toHaveURL( '/articles?topic=scams-safety' );                                               // What: Back Address Assertion. Why: The replaced entry should still name the topic. How: This checks the address.
-	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 3 articles about Scams & Safety' ); // What: Back Count Assertion. Why: The list should come back narrowed. How: This checks the count names the topic.
+	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 4 articles about Scams & Safety' ); // What: Back Count Assertion. Why: The list should come back narrowed. How: This checks the count names the topic.
 
 	await expect.poll( async () => Math.abs( await curPagObj.evaluate( () => scrollY ) - befTopNum ) ).toBeLessThanOrEqual( 1 ); // What: Back Place Assertion. Why: Back should return to the place the visitor left. How: This waits until the scroll position is within a pixel of it.
 
@@ -276,7 +276,7 @@ test( 'a topic choice survives a trip to an article and back, and a router link 
 
 	await curPagObj.goBack(); // What: Second Back Call. Why: Going back should return to the chosen topic. How: This goes back one entry.
 
-	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 3 articles about Scams & Safety' ); // What: Second Back Count Assertion. Why: The topic should survive the router's own navigation and Back. How: This checks the count names the topic again.
+	await expect( curPagObj.locator( 'p[aria-live="polite"]' ) ).toHaveText( 'Showing 4 articles about Scams & Safety' ); // What: Second Back Count Assertion. Why: The topic should survive the router's own navigation and Back. How: This checks the count names the topic again.
 
 
 } );

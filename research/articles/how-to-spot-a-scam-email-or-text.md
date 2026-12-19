@@ -68,7 +68,7 @@ Scammers register web addresses and email addresses that look almost exactly lik
 - **Letters from other alphabets**: some letters in other languages look identical to English ones. A Russian "а" and an English "a" can look exactly the same on screen, so a scam address can appear to spell a real company's name perfectly. Some browsers show these disguised names starting with `xn--` instead, which is a strong sign something is off.
 - **The real name hidden in the middle**: read the address up to the first single slash, then look at the last two parts just before it. That pair is the real website, and anything to its left can say whatever the scammer likes. In `amazon.com.account-check.net/login`, the real website is `account-check.net`, not Amazon.
 
-> **Tip:** Because these tricks can fool even careful eyes, the safest habit is still the one below: don't rely on the link at all. Go to the company's app or website yourself.
+> **Tip:** Because these tricks can fool even careful eyes, the safest habit is still the one below: don't rely on the link at all. Go to the company's app or website yourself. If you need to check a link or a website you don't know, see [How to Check If a Link or Website Is Safe](/articles/how-to-check-if-a-link-or-website-is-safe).
 
 ## How to check if a message is real
 

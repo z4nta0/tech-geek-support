@@ -84,7 +84,7 @@ The simpler option on a Mac is often the online check below.
 - **A red number, such as "5/70 security vendors flagged this file as malicious"**: treat it as dangerous. Delete the file and the email. A couple of scanners flagging it is enough reason not to open it.
 - **"No security vendors flagged this file"**: good news, but not a guarantee. A brand new threat may not be recognized by anyone yet. Combine this with what you know about the email: an unexpected file from a stranger is still not worth opening.
 
-> **Tip:** Got a suspicious link instead of a file? VirusTotal's **URL** tab checks web addresses the same way. Copy the link (right-click it and choose **Copy link**) without clicking it, then paste it there.
+> **Tip:** Got a suspicious link instead of a file? VirusTotal's **URL** tab checks web addresses the same way. Copy the link (right-click it and choose **Copy link**) without clicking it, then paste it there. [How to Check If a Link or Website Is Safe](/articles/how-to-check-if-a-link-or-website-is-safe) covers more ways to check one.
 
 ### Don't upload anything private
 

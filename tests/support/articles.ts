@@ -67,7 +67,7 @@ const PIL_STA_ARR : StaRecTyp[] = ART_STA_ARR.map( ( staRecObj ) => ( { // What:
 
 		await curPagObj.getByRole( 'button', { name : 'Scams & Safety' } ).click(); // What: Pill Click Call. Why: A topic other than the address state's shows a different article in the list. How: This presses its pill.
 
-		await expect( curPagObj.getByText( 'Showing 3 articles about Scams & Safety' ) ).toBeVisible(); // What: Narrowed List Assertion. Why: The checks read the page only once the filter has applied. How: This waits until the count names the topic.
+		await expect( curPagObj.getByText( 'Showing 4 articles about Scams & Safety' ) ).toBeVisible(); // What: Narrowed List Assertion. Why: The checks read the page only once the filter has applied. How: This waits until the count names the topic.
 
 
 	}
