@@ -1,13 +1,16 @@
 ---
 published: 2026-12-20
-summary: Your AI made you an app or website, so now what? Here is how to open it, put it online privately, and use it on any device.
-title: How to Use an App or Website Your AI Made for You
+summary: Your AI made an app or website that holds private information? Here is how to put it online with a sign-in page in front.
+title: How to Keep an App or Website Your AI Made Private
 topic: understanding-tech
+updated: 2026-12-21
 ---
 
-You asked an AI for a budget tracker, a recipe box, or a chore chart for the kids. It gave you some files and said it was done. Now what?
+You asked an AI for a budget tracker, a family address book, or a chore chart for the kids. It gave you some files and said it was done. Now what?
 
-This guide is for people who made something **for themselves or their family**, not for developers. It covers the cheap, easy ways to use it on a computer, phone, or tablet. Putting an app in the official app stores is a longer process, and you don't need it for something only you will use.
+This guide is for people who made something **for themselves or their family**, not for developers. It covers the cheap, easy ways to use it on a computer, phone, or tablet while keeping it private. Putting an app in the official app stores is a longer process, and you don't need it for something only you will use.
+
+> **Nothing private in your app?** If it's a simple tool, such as a calculator, a converter, or a game, you don't need a lock. [The Easy Way to Use an App or Website Your AI Made](/articles/the-easy-way-to-use-an-app-or-website-your-ai-made) shows simpler ways to put it online, and how to turn it into a real app for your computer or phone.
 
 **The short version:** for most people, the best choice is a website. Put it online, lock it so only you can open it, and add it to your home screen. It works on every device, and it can be free.
 
@@ -79,6 +82,14 @@ If you used a tool that puts the app online for you, look in its sharing or publ
 
 > **Tip:** Don't rely on a password screen the AI built into the page itself. On a simple website, anyone with a little know-how can get around it. The lock has to come from the service that hosts your site.
 
+### Letting family in too
+
+Right now, only you can get past the sign-in page. Cloudflare can let other people in too, for example by emailing a one-time code to the addresses you choose. It's possible, but setting it up is fairly technical, with several settings in different places that all have to fit together, so I haven't walked through it here.
+
+If you want to try it, ask the AI tool you like best to walk you through it one step at a time, and give it a screenshot whenever you're not sure what you're looking at:
+
+`My website is on Cloudflare Workers, locked with Cloudflare Access so only my Cloudflare account can open it. I'm not a developer. Please walk me through letting a few family members in with their email addresses, one step at a time.`
+
 ### Know where your information is saved
 
 Many small AI-made apps save what you enter **in the browser you're using**, not online. That's good for privacy, but it means:
@@ -99,60 +110,9 @@ Once your site is online, you can give it its own icon and window. It costs noth
 
 For most homemade apps, this is all you'll ever need.
 
-## Or make it a real app
+## Or keep it on your own device
 
-You might want a real app if it has to work without the internet, or needs to use files on your computer. Here's what to expect on each device.
-
-### Windows
-
-Ask your AI to package it with **Electron**, a free tool that wraps a website in its own Windows program:
-
-`Package this as a portable Windows app with Electron, so I get one .exe file I can double-click.`
-
-The file will be large, often over 100 MB, because it carries its own browser inside.
-
-If you copy it to another computer or download it, Windows may say **Windows protected your PC**. That's because the app isn't signed by a known company. If it's your own app, click **More info**, then **Run anyway**.
-
-Some newer PCs also have **Smart App Control**, which can block homemade apps and has no "run anyway" button. I don't recommend turning it off for this. Instead, use your app as a website and add it to your device, as described above in "Add it to your device like an app." It will look and work much like any other app.
-
-### Mac
-
-Electron works here too. Ask your AI:
-
-`Package this as a Mac app with Electron, so I get one app I can double-click. Build it on this Mac if you can, or give me the exact steps to do it.`
-
-An app built on your own Mac usually opens without a fuss.
-
-If your Mac blocks it:
-
-1. Try to open the app once, and close the warning.
-2. Open the **Apple** menu, then **System Settings**, then **Privacy & Security**.
-3. Scroll down to **Security**, and click **Open Anyway**.
-
-### Android
-
-Android lets you install an app from a file, which is called **sideloading**. Ask your AI to package it with **Capacitor**, a free tool that does for phones what Electron does for computers:
-
-`Package this as an Android app with Capacitor, and give me one signed .apk file I can install on my own phone.`
-
-Then:
-
-1. Move the `.apk` file to your phone with a USB cable or a service such as Google Drive.
-2. Tap the file to open it.
-3. If Android says it can't install apps from this source, tap **Settings**, and turn on **Allow from this source**.
-4. Go back, and tap **Install**.
-5. Turn **Allow from this source** off again when you're done.
-
-> **Tip:** Google is tightening these rules. In a few countries, apps from developers Google hasn't verified already take extra steps, including a one-day wait the first time, and Google plans to bring this to the rest of the world in 2027. Using your app as a website and adding it to your device, as described above, isn't affected and will still work.
-
-### iPhone and iPad
-
-**There's no cheap, easy way to put your own app file on an iPhone or iPad.** The choices are:
-
-- **Free, but a chore**: with a Mac and Apple's free **Xcode** program, you can install your app on your own device. It stops working after 7 days, and you have to install it again.
-- **Paid**: the Apple Developer Program costs $99 a year. It's meant for people who make apps for others.
-
-Instead, use your app as a website and add it to your device, as described above in "Add it to your device like an app." It will look and work much like any other app.
+A real app that stays on your computer or phone never goes online at all, which is private in its own way. Packaging one is the same whether your app holds private information or not, so [The Easy Way to Use an App or Website Your AI Made](/articles/the-easy-way-to-use-an-app-or-website-your-ai-made) covers it for Windows, Mac, and Android, and explains why iPhone and iPad have no cheap, easy way.
 
 ## Stay safe
 
