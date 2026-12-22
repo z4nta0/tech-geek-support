@@ -3,12 +3,12 @@ published: 2026-12-20
 summary: Your AI made an app or website that holds private information? Here is how to put it online with a sign-in page in front.
 title: How to Keep an App or Website Your AI Made Private
 topic: understanding-tech
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 You asked an AI for a budget tracker, a family address book, or a chore chart for the kids. It gave you some files and said it was done. Now what?
 
-This guide is for people who made something **for themselves or their family**, not for developers. It covers the cheap, easy ways to use it on a computer, phone, or tablet while keeping it private. Putting an app in the official app stores is a longer process, and you don't need it for something only you will use.
+This guide is for people who made something **for themselves or their family**, not for developers. It covers the cheap, easy ways to use it on a computer, phone, or tablet while keeping it private. Putting an app in the official app stores is a longer process, and you don't need it for something only you will use. If you'd like other people to find your app, [How to Put an App Your AI Made in the App Stores](/articles/how-to-put-an-app-your-ai-made-in-the-app-stores) explains what it takes.
 
 > **Nothing private in your app?** If it's a simple tool, such as a calculator, a converter, or a game, you don't need a lock. [The Easy Way to Use an App or Website Your AI Made](/articles/the-easy-way-to-use-an-app-or-website-your-ai-made) shows simpler ways to put it online, and how to turn it into a real app for your computer or phone.
 

@@ -3,11 +3,12 @@ published: 2026-12-21
 summary: Your AI made a handy app or website with nothing private in it? Here are the easy, free ways to put it online and use it.
 title: The Easy Way to Use an App or Website Your AI Made
 topic: understanding-tech
+updated: 2026-12-22
 ---
 
 You asked an AI for a tip calculator, a packing list, a unit converter, or a simple game for the grandkids. It gave you some files and said it was done. Now what?
 
-This guide is for people who made something **for themselves or their family**, not for developers. It covers the cheap, easy ways to use it on a computer, phone, or tablet. Putting an app in the official app stores is a longer process, and you don't need it for something only you will use.
+This guide is for people who made something **for themselves or their family**, not for developers. It covers the cheap, easy ways to use it on a computer, phone, or tablet. Putting an app in the official app stores is a longer process, and you don't need it for something only you will use. If you'd like other people to find your app, [How to Put an App Your AI Made in the App Stores](/articles/how-to-put-an-app-your-ai-made-in-the-app-stores) explains what it takes.
 
 > **Does your app hold private information?** This guide puts your app online where anyone with the address can open it. If it holds anything personal, such as your budget, health notes, or family details, read [How to Keep an App or Website Your AI Made Private](/articles/how-to-keep-an-app-or-website-your-ai-made-private) instead. It shows how to put a sign-in page in front of it.
 
@@ -175,7 +176,7 @@ Then:
 **There's no cheap, easy way to put your own app file on an iPhone or iPad.** The choices are:
 
 - **Free, but a chore**: with a Mac and Apple's free **Xcode** program, you can install your app on your own device. It stops working after 7 days, and you have to install it again.
-- **Paid**: the Apple Developer Program costs $99 a year. It's meant for people who make apps for others.
+- **Paid**: the Apple Developer Program costs $99 a year. It's meant for people who make apps for others, as [How to Put an App Your AI Made in the App Stores](/articles/how-to-put-an-app-your-ai-made-in-the-app-stores) explains.
 
 Instead, use your app as a website and add it to your device, as described above in "Add it to your device like an app." It will look and work much like any other app.
 
