@@ -2,7 +2,7 @@
 published: 2026-12-10
 summary: Cryptography protects your messages, money, and passwords. Learn what it is and how each kind works, in plain, simple words.
 title: What Is Cryptography, and Why Does It Matter?
-topic: understanding-tech
+topics: understanding-tech
 ---
 
 Cryptography has been in the news a lot lately, usually next to alarming words like "broken" and "quantum." Yet most of us were never told what it is, even though we all use it dozens of times a day. This is a plain-words introduction, with no math required.

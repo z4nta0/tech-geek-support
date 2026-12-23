@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: New smart plug, bulb, or camera stuck during setup? The cause is usually your Wi-Fi's 2.4 GHz band. Here's how to fix it.
 title: Why Won't My Smart Plug or Camera Connect to Wi-Fi?
-topic: smart-home
+topics: smart-home, internet-wi-fi
 ---
 
 You bought a smart plug, light bulb, or camera, opened the app, and setup keeps failing with a message like "couldn't connect" or "device not found." This is one of the most common smart home headaches, and it's usually not the device's fault.

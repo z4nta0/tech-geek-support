@@ -2,7 +2,7 @@
 published: 2026-12-16
 summary: Not sure an email attachment is safe to open? Here is how to check it with tools on your computer and with free tools online.
 title: How to Check If an Email Attachment Is Safe
-topic: scams-safety
+topics: scams-safety, email-accounts
 ---
 
 An email arrives with an invoice, a shipping label, a voicemail, or a document someone "shared" with you. It might be exactly what it says. Or it might be a trap: a file that tries to steal your password or install something harmful the moment you open it.

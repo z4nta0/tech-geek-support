@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: Your iPhone keeps saying iCloud storage is full? Learn what that means and how to free up space before you pay for any more.
 title: What to Do When Your iCloud Storage Is Full
-topic: iphone
+topics: iphone
 ---
 
 If your iPhone keeps showing a message that your iCloud storage is full, you're not alone. It's one of the most common iPhone worries, and it often comes with a nudge to pay for more space. You may not need to.

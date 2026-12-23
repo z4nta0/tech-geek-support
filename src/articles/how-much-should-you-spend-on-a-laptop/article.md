@@ -2,7 +2,7 @@
 published: 2026-12-14
 summary: What a laptop should cost for browsing, office work, gaming, and local AI, and the point where paying more stops helping.
 title: How Much Should You Spend on a Laptop?
-topic: understanding-tech
+topics: understanding-tech, windows, mac
 ---
 
 "Which laptop should I buy?" is one of the questions I get asked most. Models change every few months, so instead of naming them, this guide answers the question that lasts longer: **how much should you spend** for what you actually do? For each kind of use, you'll find a minimum, an ideal range, and the point where spending more stops making a difference you'd notice.

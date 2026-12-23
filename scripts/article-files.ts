@@ -27,9 +27,9 @@ import type { ArtRecTyp } from '../src/ui/article-record.ts'; // What: Article R
  * with the site's own Markdown reader, works out its reading time, and lists
  * the articles in address order, so the sitemap's order never shifts when an
  * article is added. It also refuses a broken article: a missing field, an
- * unknown topic, or a photo or video that isn't in its folder throws an error
- * naming the article, which stops the build and the dev server before a
- * broken article can ship.
+ * unknown or repeated topic, or a photo or video that isn't in its folder
+ * throws an error naming the article, which stops the build and the dev
+ * server before a broken article can ship.
  *
  * Sections:
  *  - Constants
@@ -61,9 +61,10 @@ const REA_WOR_NUM = 200;                                                        
  *
  * @summary
  * Reads one article's file into its record. The front matter has to give the
- * title, the topic (one of the site's topic identifiers), the summary, and
- * the published date, and every photo or video the body names has to sit in
- * the article's folder; anything missing or unknown throws, naming the
+ * title, the topics (a comma-separated list of the site's topic
+ * identifiers, the main topic first, with no repeats), the summary, and the
+ * published date, and every photo or video the body names has to sit in the
+ * article's folder; anything missing, unknown, or repeated throws, naming the
  * article. The reading time counts the words in the body's blocks, rounded up
  * to a whole minute.
  *
@@ -90,7 +91,7 @@ function artRecFun ( artIdeStr : string ) : ArtRecTyp {
 
 	// #region Article Checks
 
-	for ( const keyNamStr of [ 'published', 'summary', 'title', 'topic' ] ) { // What: Required Key Loop. Why: Every article needs these four fields to show anywhere. How: This checks each one.
+	for ( const keyNamStr of [ 'published', 'summary', 'title', 'topics' ] ) { // What: Required Key Loop. Why: Every article needs these four fields to show anywhere. How: This checks each one.
 
 
 		if ( !froMatObj[ keyNamStr ] ) throw new Error( `Article "${ artIdeStr }" is missing its ${ keyNamStr } in the front matter.` ); // What: Missing Key Guard. Why: A missing field would show as a blank on the site. How: This stops the build, naming the article and the field.
@@ -100,7 +101,20 @@ function artRecFun ( artIdeStr : string ) : ArtRecTyp {
 
 
 
-	if ( !TOP_REC_ARR.some( ( topRecObj ) => topRecObj.ideStr === froMatObj.topic ) ) throw new Error( `Article "${ artIdeStr }" has an unknown topic, "${ froMatObj.topic }".` ); // What: Unknown Topic Guard. Why: An article with no real topic would never show under a filter. How: This stops the build, naming the article and its topic.
+	const topIdeArr = froMatObj.topics.split( ',' ).map( ( topRawStr ) => topRawStr.trim() ); // What: Topic Identifier Array. Why: An article can belong to several topics. How: This splits the front matter's comma-separated list, trimming each identifier.
+
+
+	for ( const topIdeStr of topIdeArr ) { // What: Topic Check Loop. Why: Every topic an article names has to be one the site lists. How: This checks each identifier.
+
+
+		if ( !TOP_REC_ARR.some( ( topRecObj ) => topRecObj.ideStr === topIdeStr ) ) throw new Error( `Article "${ artIdeStr }" has an unknown topic, "${ topIdeStr }".` ); // What: Unknown Topic Guard. Why: An article under a topic the site doesn't list would never show under a filter. How: This stops the build, naming the article and its topic.
+
+
+	}
+
+
+
+	if ( new Set( topIdeArr ).size !== topIdeArr.length ) throw new Error( `Article "${ artIdeStr }" names a topic more than once.` ); // What: Repeated Topic Guard. Why: A repeated topic would show its pill twice. How: This stops the build, naming the article.
 
 
 
@@ -133,7 +147,7 @@ function artRecFun ( artIdeStr : string ) : ArtRecTyp {
 		pubStr : froMatObj.published,    // What: Published String. Why: The sitemap and the preview tags carry the publication date. How: This is the front matter's published date.
 		sumStr : froMatObj.summary,      // What: Summary String. Why: The article's preview describes it with its summary. How: This is the front matter's summary.
 		titStr : froMatObj.title,        // What: Title String. Why: The article's page and image are named by its title. How: This is the front matter's title.
-		topStr : froMatObj.topic,        // What: Topic String. Why: The article's image shows its topic. How: This is the front matter's topic identifier.
+		topArr : topIdeArr,              // What: Topic Array. Why: The article is listed under each of its topics, and its image shows the main one. How: This is the front matter's topic identifiers, the main topic first.
 		updStr : froMatObj.updated ?? '' // What: Updated String. Why: A revised article's sitemap entry carries its last change. How: This is the front matter's updated date, or empty.
 
 

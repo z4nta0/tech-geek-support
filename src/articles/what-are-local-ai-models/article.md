@@ -2,7 +2,7 @@
 published: 2026-12-13
 summary: Local AI runs on your own computer, not online. See how it differs from apps like ChatGPT, and which models to try at home.
 title: What Are Local AI Models, and How Are They Different?
-topic: understanding-tech
+topics: ai
 ---
 
 When most people use AI, they open an app like ChatGPT, type a question, and get an answer from a computer somewhere far away. But you can also download an AI and run it on **your own** computer, with no account, no monthly fee, and nothing you type ever leaving your desk. This is a plain-words introduction to these **local** models, how they compare to the online kind, and the popular ones people run at home.

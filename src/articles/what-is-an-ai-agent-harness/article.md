@@ -2,7 +2,7 @@
 published: 2026-12-12
 summary: A harness is the software that turns an AI model into an agent. Learn what it does, how people use one, and which to try.
 title: What Is an AI Agent Harness?
-topic: understanding-tech
+topics: ai
 ---
 
 Once you start reading about AI agents, a strange word keeps turning up: **harness**. People argue about which harness is best, and new ones seem to appear every week. This is a plain-words introduction to what a harness is, what it does, and the popular ones you might hear about.

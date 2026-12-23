@@ -2,7 +2,7 @@
 published: 2026-12-15
 summary: Scam emails and texts look more real than ever. Here are the signs to watch for, and how to check any message before you act.
 title: How to Spot a Scam Email or Text
-topic: scams-safety
+topics: scams-safety, email-accounts
 ---
 
 A text says a package can't be delivered. An email says your bank account has been locked. A message says you owe an unpaid toll and the fine doubles tomorrow. Some of these are real, and many are scams, sent by people hoping you'll click a link, type in a password, or send money before you stop to think.

@@ -2,7 +2,7 @@
 published: 2026-12-19
 summary: Not sure about a link or a website? Here is how to check it before you visit, with a quick search and free online scanners.
 title: How to Check If a Link or Website Is Safe
-topic: scams-safety
+topics: scams-safety
 ---
 
 Someone sends you a link. Or you find an online store with prices that look a little too good. Is it safe to visit? You can usually find out in a couple of minutes, without opening it.

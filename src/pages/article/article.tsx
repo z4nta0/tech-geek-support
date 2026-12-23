@@ -33,10 +33,10 @@ import type { ReactNode } from 'react';                      // What: React Node
  *
  * @summary
  * One help article at its own address (/articles/<slug>): a back link to the
- * list, the topic, the title, and the reading time and dates, then the body
+ * list, the topics, the title, and the reading time and dates, then the body
  * rendered from the article's Markdown blocks as the page's own elements,
  * then a calm panel inviting a question for anyone still stuck, and links to
- * other articles on the same topic. The article's text loads as a file of its
+ * other articles sharing its topics. The article's text loads as a file of its
  * own. An address naming no article shows the 404 page.
  *
  * Sections:
@@ -214,7 +214,7 @@ type AvcProTyp = { artRecObj : ArtRecTyp }; // What: Article-View-Component Prop
  * and renders the article with its own title, description, and canonical
  * address: the header, the body blocks as headings, paragraphs, numbered
  * steps, bullet lists, tips, photos, and videos, then the closing panel and
- * up to three other articles on the same topic. It's split from ArtPagCom so
+ * up to three other articles sharing its topics. It's split from ArtPagCom so
  * the description hook runs only for a real article, unconditionally, as
  * React's hooks require.
  *
@@ -240,8 +240,8 @@ function ArtVieCom ( { artRecObj } : AvcProTyp ) : JSX.Element {
 
 	const artTexStr = use( artTexFun( artRecObj.ideStr ) ); // What: Article Text String. Why: The body is written in the article's own file. How: This reads the text, waiting for it the first time, which keeps the previous page on screen meanwhile.
 
-	const bloRecArr = useMemo( () => parMarFun( artTexStr ).bloRecArr, [ artTexStr ] );                                                                    // What: Block Record Array. Why: The body renders block by block. How: This reads the text into its blocks, again only when the text changes.
-	const relArtArr = ART_REC_ARR.filter( ( artCurObj ) => artCurObj.topStr === artRecObj.topStr && artCurObj.ideStr !== artRecObj.ideStr ).slice( 0, 3 ); // What: Related Article Array. Why: A reader may want more help on the same topic. How: This picks up to three other articles with the same topic, newest first.
+	const bloRecArr = useMemo( () => parMarFun( artTexStr ).bloRecArr, [ artTexStr ] ); // What: Block Record Array. Why: The body renders block by block. How: This reads the text into its blocks, again only when the text changes.
+	const relArtArr = ART_REC_ARR.filter( ( artCurObj ) => artCurObj.ideStr !== artRecObj.ideStr ).map( ( artCurObj ) => ( { artObj : artCurObj, shaNum : artCurObj.topArr.filter( ( topIdeStr ) => artRecObj.topArr.includes( topIdeStr ) ).length } ) ).filter( ( relEntObj ) => relEntObj.shaNum > 0 ).sort( ( relOneObj, relTwoObj ) => relTwoObj.shaNum - relOneObj.shaNum ).slice( 0, 3 ).map( ( relEntObj ) => relEntObj.artObj ); // What: Related Article Array. Why: A reader may want more help on the same topics. How: This counts the topics each other article shares with this one, keeps those sharing any, puts the ones sharing the most first, newest first among equals, since the catalog is newest first and the sort keeps that order, and takes up to three.
 
 
 
@@ -266,18 +266,34 @@ function ArtVieCom ( { artRecObj } : AvcProTyp ) : JSX.Element {
 				<article className={ cssModObj.artBodArt }>{ /* What: Article Body Article Element. Why: The article is one self-contained piece. How: This holds its header, body, closing panel, and related articles in a reading column. */ }
 
 
-					<header className={ cssModObj.artHeaHed }>{ /* What: Article Header Header Element. Why: The way back, the topic, the title, and the details sit together above the body. How: This stacks them. */ }
+					<header className={ cssModObj.artHeaHed }>{ /* What: Article Header Header Element. Why: The way back, the topics, the title, and the details sit together above the body. How: This stacks them. */ }
 
 
 						<Link
 							className={ cssModObj.bacLinAnc }
 
-							to={ `/articles?topic=${ artRecObj.topStr }` } // What: Back Link Address. Why: A reader going back may want more of the same topic. How: This opens the list filtered to the article's topic.
-						><span aria-hidden='true'>←</span> More articles</Link>{ /* What: Back Link Anchor Link. Why: A reader should always see the way back to the list. How: This routes to the Articles page filtered to this topic, its arrow hidden from screen readers so the link reads as its words. */ }
+							to={ `/articles?topic=${ artRecObj.topArr[ 0 ] }` } // What: Back Link Address. Why: A reader going back may want more of the same topic. How: This opens the list filtered to the article's main topic.
+						><span aria-hidden='true'>←</span> More articles</Link>{ /* What: Back Link Anchor Link. Why: A reader should always see the way back to the list. How: This routes to the Articles page filtered to this article's main topic, its arrow hidden from screen readers so the link reads as its words. */ }
 
 
 
-						<TopTagCom topIdeStr={ artRecObj.topStr } />{ /* What: Topic Tag Component. Why: The reader sees which topic this belongs to. How: This renders the topic's pill. */ }
+						<div className={ cssModObj.topRowDiv }>{ /* What: Topic Row Div Element. Why: The reader sees every topic this article belongs to. How: This lines up one pill per topic, the main topic first, wrapping onto a new line when they run out of room. */ }
+
+
+							{ artRecObj.topArr.map( ( topIdeStr ) => ( // What: Topic Map Call. Why: Each of the article's topics gets a pill. How: This renders one tag per topic identifier.
+
+
+								<TopTagCom
+									key={ topIdeStr }
+
+									topIdeStr={ topIdeStr }
+								/> // What: Topic Tag Component. Why: The pill names one of the article's topics. How: This renders the topic's pill, keyed by its identifier.
+
+
+							))}
+
+
+						</div>
 
 
 
@@ -444,7 +460,7 @@ function ArtVieCom ( { artRecObj } : AvcProTyp ) : JSX.Element {
 							className={ cssModObj.relArtNav }
 
 							aria-label='More articles on this topic'
-						>{ /* What: Related Articles Nav Element. Why: Other articles on the same topic are a natural next read. How: This holds the heading and the links. */ }
+						>{ /* What: Related Articles Nav Element. Why: Other articles on the same topics are a natural next read. How: This holds the heading and the links. */ }
 
 
 							<h2 className={ cssModObj.relTitHea }>More on this topic</h2>{ /* What: Related Title Heading Element. Why: The links need a heading. How: This shows it. */ }

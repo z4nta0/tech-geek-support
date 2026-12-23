@@ -45,8 +45,9 @@ SEO (never the demo treatment), and free.
   address), About, Contact (the question form, the site's main action), and
   a 404, following TechGeek.dev's and TechGeek.cards' page conventions.
 - **Topics**: Windows, Mac, iPhone, iPad, Android, Linux, Smart Home,
-  Internet & Wi-Fi, Email & Accounts, Scams & Safety, and Understanding Tech
-  (the "What is...?" questions).
+  Internet & Wi-Fi, Email & Accounts, Scams & Safety, AI (added by the user
+  2026-12-23, since AI articles keep coming), and Understanding Tech (the
+  "What is...?" questions).
 - **Promise**: all help is free, and every question is answered by email
   within 24 hours.
 - **Question form**: Netlify Forms, as on the sister sites (replacing the old
@@ -150,7 +151,10 @@ Decided by the user 2026-10-16, mixing the three directions offered:
   "Friendly Conversation"'s small speech-bubble icon. At 640px and below the
   twelve tiles become one column of short rows, the icon beside the name and
   hint, since two across left no room for "Understanding" (2026-10-16, to be
-  reviewed in the manual responsive pass).
+  reviewed in the manual responsive pass). The twelve tiles are the twelve
+  topics: when AI made a twelfth topic on 2026-12-23, the user moved the
+  "Something else" tile out to a line under the grid ("Something else? Ask
+  me anyway"), so the grid still fills even rows at every width.
 - **Card text and WebKit** (decided by the user 2026-11-16): the titles and
   hints inside Home's topic tiles and the Articles cards keep `pointer-events
   : none`, an exception to the user-level note that a text glyph needs none.
@@ -217,14 +221,27 @@ Decided by the user 2026-10-16; the workflow is still being refined.
   content, formatted like JSON and the plain-text config files rather than
   code. The front matter starts on line 1, the file ends with exactly one
   newline, the front matter's keys are alphabetical (`published`, `summary`,
-  `title`, `topic`, and `updated` when an article is revised), each paragraph
+  `title`, `topics`, and `updated` when an article is revised), each paragraph
   or list item sits on one unwrapped line so an edit stays small in a diff,
   and the Copy rules apply. No What/Why/How comments, since it's content.
-  `topic` is the topic's identifier from `ui/topics.ts` (`internet-wi-fi`),
-  and `summary` is 120 to 125 characters, as it's the search description:
+  `topics` lists the identifiers from `ui/topics.ts` (`internet-wi-fi`),
+  comma-separated, main topic first (see "Several topics" below), and
+  `summary` is 120 to 125 characters, as it's the search description:
   the shared rule's 125 keeps it whole on a phone's link card, and link
   preview checkers flag anything under 120 (decided by the user
   2026-10-17, after a preview checker flagged four articles as short).
+- **Several topics** (decided by the user 2026-12-23): an article can belong
+  to more than one topic (`topics: iphone, android, understanding-tech`), and
+  it's listed under each one on the Articles page and Home's topic tiles. Its
+  page shows a pill per topic, and "More on this topic" lists articles
+  sharing any of them, the ones sharing most first. Where one topic is
+  needed, the first is used: the cards' pill, the back link, the preview
+  card, and the `article:section` tag, while every topic also becomes an
+  `article:tag`. The build refuses an unknown or repeated topic. iOS isn't a
+  topic; iPhone and iPad stand in for it until an article fits iOS better.
+  The filter tests word their counts with `couTexFun`
+  (`tests/support/articles.ts`), so a topic gaining an article changes no
+  test.
 - **"Okay", never "OK"** (decided by the user 2026-12-12): an article spells
   the word out as "okay" in its prose ("what needs your okay first"),
   setting it in quotes only where it's quoted as a word. A button or message

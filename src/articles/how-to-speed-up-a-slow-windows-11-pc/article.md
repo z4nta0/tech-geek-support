@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: Is your Windows 11 computer crawling? Try these safe, simple fixes in order, from a proper restart to trimming startup apps.
 title: How to Speed Up a Slow Windows 11 PC
-topic: windows
+topics: windows
 ---
 
 A slow computer is one of the most common tech complaints there is, so you're in good company. The good news is that most slowdowns come from a few everyday causes: the computer hasn't been restarted in a while, too many programs open by themselves, the storage is nearly full, or updates are waiting.

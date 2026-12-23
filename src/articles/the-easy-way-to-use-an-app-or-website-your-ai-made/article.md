@@ -2,7 +2,7 @@
 published: 2026-12-21
 summary: Your AI made a handy app or website with nothing private in it? Here are the easy, free ways to put it online and use it.
 title: The Easy Way to Use an App or Website Your AI Made
-topic: understanding-tech
+topics: ai, understanding-tech
 updated: 2026-12-22
 ---
 

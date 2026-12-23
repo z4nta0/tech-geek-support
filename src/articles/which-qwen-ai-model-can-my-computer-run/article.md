@@ -2,7 +2,7 @@
 published: 2026-12-09
 summary: Qwen comes in sizes from tiny to huge. Check your memory and graphics card in two minutes, then pick the one your PC can run.
 title: Which Qwen AI Model Can My Computer Run?
-topic: understanding-tech
+topics: ai, windows, mac, linux
 ---
 
 **Qwen** (say it "kwen," rhyming with "when") is a family of AI chatbots made by Alibaba that you can download and run on your own computer, for free, with no account and no internet connection once it's set up. Everything you type stays on your machine.

@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: New to Linux Mint? Learn the safe, easy way to install apps from the Software Manager, and why to skip random download sites.
 title: How to Install Apps on Linux Mint
-topic: linux
+topics: linux
 ---
 
 Many people are trying Linux for the first time, often to give an older computer a second life. **Linux Mint** is one of the friendliest versions of Linux, and one of the first things people ask is: "How do I install a program?"

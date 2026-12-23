@@ -2,7 +2,7 @@
 published: 2026-12-20
 summary: Your AI made an app or website that holds private information? Here is how to put it online with a sign-in page in front.
 title: How to Keep an App or Website Your AI Made Private
-topic: understanding-tech
+topics: ai, understanding-tech
 updated: 2026-12-22
 ---
 
