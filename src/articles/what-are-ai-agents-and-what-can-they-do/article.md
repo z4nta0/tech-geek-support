@@ -2,7 +2,7 @@
 published: 2026-12-11
 summary: AI agents do tasks for you, not just answer questions. Learn what they are, which ones to try, and where they help the most.
 title: What Are AI Agents, and What Can They Do?
-topic: understanding-tech
+topics: ai
 ---
 
 "AI agents" are the newest buzzword in tech. You may have seen a button in your browser offering to "do it for you," or heard that AI can now book a table or fill in a form on its own. This is a plain-words introduction to what agents are, which ones you can try today, and where they're genuinely worth using.

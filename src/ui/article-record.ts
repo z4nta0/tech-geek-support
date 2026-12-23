@@ -25,13 +25,13 @@
 type ArtRecTyp = { // What: Article Record Type. Why: Every list, page, and script that names an article reads the same fields. How: This types an article's details, without its body.
 
 
-	ideStr : string, // What: Identifier String. Why: An article's address is its folder's name. How: This is that name.
-	minNum : number, // What: Minutes Number. Why: Each article shows its reading time. How: This is the estimate in whole minutes.
-	pubStr : string, // What: Published String. Why: Articles are dated and listed newest first. How: This is the published date as year, month, and day.
-	sumStr : string, // What: Summary String. Why: Cards, search listings, and link previews describe the article. How: This is its summary.
-	titStr : string, // What: Title String. Why: The article is named everywhere by its title. How: This is that title.
-	topStr : string, // What: Topic String. Why: The article is listed under its topic. How: This is the topic's identifier.
-	updStr : string  // What: Updated String. Why: A revised article says when it last changed. How: This is that date, or empty when it was never revised.
+	ideStr : string,   // What: Identifier String. Why: An article's address is its folder's name. How: This is that name.
+	minNum : number,   // What: Minutes Number. Why: Each article shows its reading time. How: This is the estimate in whole minutes.
+	pubStr : string,   // What: Published String. Why: Articles are dated and listed newest first. How: This is the published date as year, month, and day.
+	sumStr : string,   // What: Summary String. Why: Cards, search listings, and link previews describe the article. How: This is its summary.
+	titStr : string,   // What: Title String. Why: The article is named everywhere by its title. How: This is that title.
+	topArr : string[], // What: Topic Array. Why: An article can cover more than one topic, and it's listed under each. How: This holds the topics' identifiers, its main topic first.
+	updStr : string    // What: Updated String. Why: A revised article says when it last changed. How: This is that date, or empty when it was never revised.
 
 
 };

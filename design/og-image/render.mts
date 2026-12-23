@@ -133,10 +133,10 @@ await capImaFun( OUT_PAT_STR, null ); // What: Site Card Capture Call. Why: The 
 mkdirSync( SOC_DIR_STR, { recursive : true } ); // What: Social Folder Creation. Why: The articles' images need their folder. How: This creates it if it's missing.
 
 
-for ( const artFilObj of ART_FIL_ARR ) { // What: Article Capture Loop. Why: Every article gets its own preview. How: This captures each in turn, with its topic's label and its title.
+for ( const artFilObj of ART_FIL_ARR ) { // What: Article Capture Loop. Why: Every article gets its own preview. How: This captures each in turn, with its main topic's label and its title.
 
 
-	const topLabStr = TOP_REC_ARR.find( ( topRecObj ) => topRecObj.ideStr === artFilObj.topStr )?.labStr ?? ''; // What: Topic Label String. Why: The card names the article's topic by its label. How: This looks it up by the article's topic identifier.
+	const topLabStr = TOP_REC_ARR.find( ( topRecObj ) => topRecObj.ideStr === artFilObj.topArr[ 0 ] )?.labStr ?? ''; // What: Topic Label String. Why: The card names the article's main topic by its label. How: This looks it up by the article's topic identifier.
 
 
 	await capImaFun( `${ SOC_DIR_STR }${ artFilObj.ideStr }.png`, [ topLabStr, artFilObj.titStr ] ); // What: Article Capture Call. Why: The article's tags point at its own image. How: This captures it into public/social/, named after the article's address.

@@ -90,11 +90,11 @@ const htmEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&/g, '&
  * property, whichever quotes it uses and whether or not the page has been
  * compacted, and replaced whole, so the result is the same in the dev server's
  * page and the built one. It then adds the article's publication date, its
- * last change when it has been revised, its topic, and its own Article
- * structured data, pointing at z4nta0 as its author, just before the head
- * closes. An article's link preview image is its own PNG in public/social/,
- * named after its address. The canonical link stays with the article's page in
- * React.
+ * last change when it has been revised, its main topic as its section and
+ * every topic as a tag, and its own Article structured data, pointing at
+ * z4nta0 as its author, just before the head closes. An article's link preview
+ * image is its own PNG in public/social/, named after its address. The
+ * canonical link stays with the article's page in React.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -114,7 +114,8 @@ const htmEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&/g, '&
 const artTagFun = ( htmTexStr : string, artFilObj : ArtRecTyp ) : string => { // What: Article Tag Function. Why: Each article's page has to name the article to link scrapers. How: This swaps each of the home page's tags for the article's and adds its own.
 
 
-	const topLabStr = TOP_REC_ARR.find( ( topRecObj ) => topRecObj.ideStr === artFilObj.topStr )?.labStr ?? ''; // What: Topic Label String. Why: The article's preview tags name its topic. How: This looks the label up by the article's topic identifier.
+	const topLabArr = artFilObj.topArr.map( ( topIdeStr ) => TOP_REC_ARR.find( ( topRecObj ) => topRecObj.ideStr === topIdeStr )?.labStr ?? '' ); // What: Topic Label Array. Why: The article's preview tags name its topics. How: This looks each label up by its identifier, the main topic first.
+	const topLabStr = topLabArr[ 0 ];                                                                                                               // What: Topic Label String. Why: The section tag and the image's description name one topic. How: This is the main topic's label.
 	const artAltStr = htmEscFun( `The title ${ artFilObj.titStr } under its topic, ${ topLabStr }, above the TechGeek.support wordmark, between soft teal signal rings.` ); // What: Article Alternative String. Why: The preview image needs a description. How: This describes what the article's image shows and escapes it.
 	const artDesStr = htmEscFun( artFilObj.sumStr );                                                            // What: Article Description String. Why: The article's summary is its search description and its preview's summary. How: This escapes it for an attribute.
 	const artImaStr = `${ LIV_URL_STR }social/${ artFilObj.ideStr }.png`;                                       // What: Article Image String. Why: Each article's preview shows its own image. How: This is its PNG's absolute address.
@@ -164,7 +165,8 @@ const artTagFun = ( htmTexStr : string, artFilObj : ArtRecTyp ) : string => { //
 
 		`<meta property="article:published_time" content="${ artFilObj.pubStr }" />`,                                   // What: Published Time Row. Why: The Open Graph article namespace gives an article's publication date. How: This gives its publication date.
 		...( artFilObj.updStr ? [ `<meta property="article:modified_time" content="${ artFilObj.updStr }" />` ] : [] ), // What: Modified Time Row. Why: A revised article should say when it last changed. How: This gives its updated date, only when it has one.
-		`<meta property="article:section" content="${ htmEscFun( topLabStr ) }" />`,                                    // What: Section Row. Why: The Open Graph article namespace names an article's section, and its topic is that section. How: This gives its topic's label.
+		`<meta property="article:section" content="${ htmEscFun( topLabStr ) }" />`,                                    // What: Section Row. Why: The Open Graph article namespace names an article's section, and its main topic is that section. How: This gives the main topic's label.
+		...topLabArr.map( ( curLabStr ) => `<meta property="article:tag" content="${ htmEscFun( curLabStr ) }" />` ),   // What: Tag Rows. Why: The Open Graph article namespace lists what an article is about, and an article can cover several topics. How: This gives one tag per topic, the main topic first.
 		`<script type='application/ld+json'>${ JSON.stringify( artLdjObj ).replace( /</g, '\\u003c' ) }</script>`       // What: Structured Data Row. Why: Search engines read the article's details from JSON-LD. How: This writes the object on one line, with every < escaped so no text can close the script early.
 
 

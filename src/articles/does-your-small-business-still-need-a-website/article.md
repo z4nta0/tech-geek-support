@@ -2,7 +2,7 @@
 published: 2026-12-18
 summary: What a website does for a small, local business, why it matters even more with AI, and what yours needs so customers find it.
 title: Does Your Small Business Still Need a Website?
-topic: understanding-tech
+topics: understanding-tech
 ---
 
 You have a Facebook page, your regulars know where to find you, and people can ask an AI for a recommendation. So is a website still worth having?

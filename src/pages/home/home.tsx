@@ -70,9 +70,9 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: How It Works walks throug
  * description are index.html's own, so crawlers that never run the script read
  * them too. Each topic tile links to the Articles page with its topic in the
  * address (/articles?topic=windows), which the Articles page reads as its
- * filter, and the last tile leads to the question form for anything the topics
- * don't cover. The signal rings and their flourishes are decoration, hidden
- * from screen readers.
+ * filter, and a line below the tiles leads to the question form for anything
+ * the topics don't cover. The signal rings and their flourishes are
+ * decoration, hidden from screen readers.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -255,44 +255,11 @@ function HomPagCom () : JSX.Element {
 							))}
 
 
-
-							<li>{ /* What: Something Else Item Element. Why: The last tile catches everything the topics don't. How: This holds its link. */ }
-
-
-								<Link
-									className={ cssModObj.topTilAnc }
-
-									to='/contact'
-								>{ /* What: Topic Tile Anchor Link. Why: A visitor whose question fits no topic can still ask it. How: This draws the same stitched tile for "Something else", leading to the question form. */ }
-
-
-									<svg
-										className={ cssModObj.topIcoSvg }
-
-										fill='none'
-										viewBox='0 0 24 24'
-
-										aria-hidden='true'
-									>{ /* What: Topic Icon SVG Element. Why: The last tile carries the same speech bubble as the others. How: This draws a teal bubble outline, hidden from screen readers. */ }
-
-
-										<path d='M 4 5 H 20 V 16 H 9 L 4 20 Z' />{ /* What: Topic Bubble Path Element. Why: The icon is a speech bubble. How: This draws its outline with a tail. */ }
-
-
-									</svg>
-
-									<span className={ cssModObj.topNamSpa }>Something else</span>{ /* What: Topic Name Span Element. Why: The tile names what it's for. How: This shows the label in bold. */ }
-
-									<span className={ cssModObj.topHinSpa }>Ask me anyway</span>{ /* What: Topic Hint Span Element. Why: A visitor should feel welcome to ask about anything. How: This shows the hint in muted mono. */ }
-
-
-								</Link>
-
-
-							</li>
-
-
 						</ul>
+
+
+
+						<p className={ cssModObj.topMorPar }>Something else? <Link className={ cssModObj.texLinAnc } to='/contact'>Ask me anyway <span className={ cssModObj.texArrSpa } aria-hidden='true'>→</span></Link></p>{ /* What: Topic More Paragraph Element. Why: A question that fits no topic still has a clear way in. How: This shows the line below the tiles, its link opening the question form, its arrow nudging on hover and hidden from screen readers. */ }
 
 
 					</div>
@@ -324,10 +291,10 @@ function HomPagCom () : JSX.Element {
 
 
 							<Link
-								className={ cssModObj.allArtAnc }
+								className={ cssModObj.texLinAnc }
 
 								to='/articles'
-							>See all articles <span className={ cssModObj.allArrSpa } aria-hidden='true'>→</span></Link>{ /* What: All Articles Anchor Link. Why: Four articles are only a taste. How: This routes to the Articles page, its arrow nudging on hover and hidden from screen readers. */ }
+							>See all articles <span className={ cssModObj.texArrSpa } aria-hidden='true'>→</span></Link>{ /* What: Text Link Anchor Link. Why: Four articles are only a taste. How: This routes to the Articles page, its arrow nudging on hover and hidden from screen readers. */ }
 
 
 						</div>
@@ -350,7 +317,7 @@ function HomPagCom () : JSX.Element {
 									>{ /* What: Article Card Anchor Link. Why: The whole card opens the article. How: This draws each article's white card with the topic, title, and reading time, lifting on hover. */ }
 
 
-										<TopTagCom topIdeStr={ artRecObj.topStr } />{ /* What: Topic Tag Component. Why: The card shows which topic the article belongs to. How: This renders the topic's pill. */ }
+										<TopTagCom topIdeStr={ artRecObj.topArr[ 0 ] } />{ /* What: Topic Tag Component. Why: The card shows which topic the article mainly belongs to. How: This renders the main topic's pill. */ }
 
 
 

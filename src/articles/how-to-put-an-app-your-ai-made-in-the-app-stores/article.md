@@ -2,7 +2,7 @@
 published: 2026-12-22
 summary: Want other people to find the app your AI made in the App Store, Google Play, or the Microsoft Store? Here is what it takes.
 title: How to Put an App Your AI Made in the App Stores
-topic: understanding-tech
+topics: ai, iphone, android, windows
 ---
 
 Your AI made an app that works well, and now you'd like other people to find it, the same way they find any other app: by searching the App Store, Google Play, or the Microsoft Store.

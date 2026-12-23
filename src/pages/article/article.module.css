@@ -61,7 +61,7 @@
 
 /* #region artHeaHed */
 
-.artHeaHed { /* What: Article Header Header. Why: The way back, the topic, the title, and the details stack above the body. How: This stacks them at the start of the column, a medium step above the body. */
+.artHeaHed { /* What: Article Header Header. Why: The way back, the topics, the title, and the details stack above the body. How: This stacks them at the start of the column, a medium step above the body. */
 
 
 	align-items    : flex-start;
@@ -108,6 +108,16 @@
 
 
 	}
+
+
+}
+
+.topRowDiv { /* What: Topic Row Div. Why: An article can belong to several topics, and their pills read as one row of labels. How: This lines the pills up, wrapping onto a new line when they run out of room, with flexbox, since each pill keeps its own text's width, which grid can't do without fixed tracks. */
+
+
+	display   : flex;
+	flex-wrap : wrap;
+	gap       : var( --spa-ver-m03 ) var( --spa-hor-m03 ); /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
 
 
 }

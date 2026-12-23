@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: Save a picture of your Mac's screen in seconds: the whole screen, one window, or just a part, and where to find it after.
 title: How to Take a Screenshot on a Mac
-topic: mac
+topics: mac
 ---
 
 A screenshot is a picture of whatever is on your screen right now. It's handy for saving a receipt, keeping a recipe, or showing someone exactly what an error message says. (It also makes it much easier for me to help you when you send a question.)

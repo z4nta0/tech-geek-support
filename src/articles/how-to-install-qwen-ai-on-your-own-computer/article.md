@@ -2,7 +2,7 @@
 published: 2026-12-09
 summary: Run the Qwen AI chatbot on your own computer, free and private, on Windows, Mac, Linux, or WSL, and use it in VS Code too.
 title: How to Install Qwen AI on Your Own Computer
-topic: understanding-tech
+topics: ai, windows, mac, linux
 ---
 
 Most AI chatbots run on a company's computers, so everything you type travels over the internet to them. **Qwen** is different: it's a free AI model from Alibaba that you can download and run on your own computer. Once it's set up, it works without an internet connection, needs no account, and what you type never leaves your machine.

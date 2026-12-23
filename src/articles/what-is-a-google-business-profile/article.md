@@ -2,7 +2,7 @@
 published: 2026-12-17
 summary: A free Google Business Profile puts your business on Google Maps, in Search, and in AI answers. Here is how to claim yours.
 title: What Is a Google Business Profile, and How Do You Claim It?
-topic: understanding-tech
+topics: understanding-tech
 ---
 
 Search Google for "plumber near me" or "pizza" and you'll see a map with a few businesses pinned on it, each with its hours, phone number, star rating, and photos. Each of those listings is a **Google Business Profile**.

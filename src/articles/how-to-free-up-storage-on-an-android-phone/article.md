@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: Phone says its storage is full? Free up space on your Android phone safely, with steps for Google Pixel and Samsung Galaxy.
 title: How to Free Up Storage on an Android Phone
-topic: android
+topics: android
 ---
 
 When your Android phone runs out of storage, things start going wrong: photos won't save, apps won't update, and you may see a "storage full" or "running out of space" warning. The fix is to clear out things you don't need, and your phone has tools to help.

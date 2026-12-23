@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: Locked out of your iPad, or seeing "iPad Unavailable"? Here's how to get back in, and how to keep your photos safe next time.
 title: What to Do If You Forgot Your iPad Passcode
-topic: ipad
+topics: ipad
 ---
 
 It happens to almost everyone: an iPad that's only used now and then, a passcode that was changed and forgotten, or a grandchild who tapped in the wrong numbers a few too many times. After several wrong tries, the iPad shows a screen that says **iPad Unavailable** or **Security Lockout**.

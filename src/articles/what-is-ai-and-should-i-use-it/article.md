@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: AI is everywhere now. Here's what it actually is, what it's good and bad at, and how to try it safely, if you want to at all.
 title: What Is AI, and Should I Use It?
-topic: understanding-tech
+topics: ai, scams-safety
 ---
 
 Lately it seems like everything has "AI" in it: your phone, your email, your search results, even the help chat on your bank's website. If you're wondering what it actually is, whether you need it, or whether you should be worried, you're asking exactly the right questions. Plenty of people are still deciding how they feel about it.

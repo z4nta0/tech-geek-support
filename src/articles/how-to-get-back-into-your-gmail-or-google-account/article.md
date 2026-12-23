@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: Forgot your Gmail password? Use Google's free recovery steps, with tips that make success more likely and help avoid scams.
 title: How to Get Back Into Your Gmail or Google Account
-topic: email-accounts
+topics: email-accounts
 ---
 
 Getting locked out of your email is stressful, especially when your bank, photos, and family messages all depend on it. If you use Gmail, your email is part of a **Google Account**, and Google has a free, built-in way to get you back in.

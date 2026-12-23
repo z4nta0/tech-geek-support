@@ -2,7 +2,7 @@
 published: 2026-10-16
 summary: Slow or spotty Wi-Fi at home? Start with these simple fixes, from a proper router restart to a better spot for your router.
 title: Why Is My Wi-Fi So Slow?
-topic: internet-wi-fi
+topics: internet-wi-fi
 ---
 
 Videos that keep buffering, video calls that freeze, web pages that take forever: slow Wi-Fi is frustrating, and it can be hard to tell what's wrong. The good news is that the most common fixes are free and take only a few minutes.
