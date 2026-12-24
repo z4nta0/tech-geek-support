@@ -3,6 +3,7 @@ published: 2026-12-23
 summary: Got a new phone? Here is how to move your photos, contacts, messages, and apps from your old iPhone or Android phone, safely.
 title: How to Move Everything to Your New Phone
 topics: iphone, android, understanding-tech
+updated: 2026-12-24
 ---
 
 A new phone is exciting, right up until you wonder whether your photos, contacts, and messages will make the trip. The good news is that Apple and Google both build a moving tool right into the setup screens, and it does most of the work for you.
@@ -82,7 +83,7 @@ Your number lives on a **SIM**, either a small card or a built-in **eSIM**.
 
 - **Check that everything came across**: your photos, contacts, recent texts, and calendar.
 - **Sign in to your apps again.** Banking apps, email, and anything else that holds money or private details usually ask you to sign in on a new phone. That's normal.
-- **Keep your old phone for a week or so**, in case you find something missing. Only erase it once you're sure.
+- **Keep your old phone for a week or so**, in case you find something missing. Only erase it once you're sure. [What to Do Before You Sell or Give Away an Old Device](/articles/what-to-do-before-you-sell-or-give-away-an-old-device) shows how.
 
 ## Stay safe
 
