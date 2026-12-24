@@ -84,7 +84,7 @@ Your number lives on a **SIM**, either a small card or a built-in **eSIM**.
 
 - **Check that everything came across**: your photos, contacts, recent texts, and calendar.
 - **Sign in to your apps again.** Banking apps, email, and anything else that holds money or private details usually ask you to sign in on a new phone. That's normal.
-- **Keep your old phone for a week or so**, in case you find something missing. Only erase it once you're sure.
+- **Keep your old phone for a week or so**, in case you find something missing. Only erase it once you're sure. [What to Do Before You Sell or Give Away an Old Device](/articles/what-to-do-before-you-sell-or-give-away-an-old-device) shows how.
 
 ## Stay safe
 
