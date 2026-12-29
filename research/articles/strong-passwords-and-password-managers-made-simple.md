@@ -168,7 +168,7 @@ Any of these is far better than no manager at all.
 - **Watch out for lookalike sign-in pages.** A password manager helps here: it won't offer to fill in your password on a fake site, because the address doesn't match.
 - **Check if you've been in a leak.** Your manager's checkup does this, and so does the free site **haveibeenpwned.com**.
 
-Many websites now offer **passkeys**, which let you sign in without a password at all. They work hand in hand with these same password managers, and I'll cover them in their own article.
+Many websites now offer **passkeys**, which let you sign in without a password at all. They work hand in hand with these same password managers. [What Are Passkeys, and Should You Use Them?](/articles/what-are-passkeys-and-should-you-use-them) explains how.
 
 ## If you have more questions
 
