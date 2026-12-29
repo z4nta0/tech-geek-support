@@ -3,6 +3,7 @@ published: 2026-12-28
 summary: Good passwords are long and never reused. Here is how to make them, and how to pick the password manager that suits you.
 title: Strong Passwords and Password Managers, Made Simple
 topics: scams-safety, email-accounts, understanding-tech, iphone, android, windows, mac
+updated: 2026-12-29
 ---
 
 Websites get hacked all the time, and when they do, lists of email addresses and passwords end up for sale. Crooks then try those same passwords on banks, email, and shopping sites, betting that people reuse them. Often, they're right.
@@ -166,7 +167,7 @@ Any of these is far better than no manager at all.
 - **Watch out for lookalike sign-in pages.** A password manager helps here: it won't offer to fill in your password on a fake site, because the address doesn't match.
 - **Check if you've been in a leak.** Your manager's checkup does this, and so does the free site **haveibeenpwned.com**.
 
-Many websites now offer **passkeys**, which let you sign in without a password at all. They work hand in hand with these same password managers, and I'll cover them in their own article.
+Many websites now offer **passkeys**, which let you sign in without a password at all. They work hand in hand with these same password managers. [What Are Passkeys, and Should You Use Them?](/articles/what-are-passkeys-and-should-you-use-them) explains how.
 
 ## If you have more questions
 
